@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ты приглашена ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blush: #f2c4ce;
+    --powder: #f9e8ec;
+    --cream: #fdf6f0;
+    --milk: #fff9f5;
+    --gold: #c9a96e;
+    --gold-light: #e8d5a3;
+    --rose: #d4849a;
+    --mint: #c8ddd4;
+    --peach: #f5cdb8;
+    --text-dark: #5a3a4a;
+    --text-mid: #8a5a6a;
+    --text-light: #b89aaa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background-color: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='3' fill='%23d4849a' opacity='0.7'/%3E%3C/svg%3E") 10 10, auto;
+  }
+
+  /* Paper texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* ===================== FLOATING PETALS ===================== */
+  .petals-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    top: -20px;
+    font-size: 14px;
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.4; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ===================== SECTIONS ===================== */
+  section {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ===================== HERO ===================== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(160deg, var(--milk) 0%, var(--powder) 40%, #fce8ee 70%, var(--peach) 100%);
+    position: relative;
+  }
+
+  .hero-bg-illustration {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.12;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+    width: 100%;
+  }
+
+  .envelope-tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  /* Ornate frame */
+  .hero-frame {
+    border: 1.5px solid var(--gold);
+    border-radius: 2px;
+    padding: 48px 40px;
+    position: relative;
+    background: rgba(255,249,245,0.7);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 8px 60px rgba(201,169,110,0.15), inset 0 0 40px rgba(255,255,255,0.5);
+    opacity: 0;
+    animation: fadeUp 1s ease 0.5s forwards;
+  }
+
+  .corner-ornament {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    color: var(--gold);
+  }
+  .corner-ornament.tl { top: -2px; left: -2px; }
+  .corner-ornament.tr { top: -2px; right: -2px; transform: scaleX(-1); }
+  .corner-ornament.bl { bottom: -2px; left: -2px; transform: scaleY(-1); }
+  .corner-ornament.br { bottom: -2px; right: -2px; transform: scale(-1); }
+
+  .hero-pretitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+    color: var(--rose);
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.7s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 8vw, 68px);
+    line-height: 1.1;
+    font-style: italic;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+  }
+
+  .hero-title span {
+    color: var(--rose);
+    display: block;
+    font-size: clamp(20px, 4vw, 32px);
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .divider-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 24px 0;
+    color: var(--gold);
+    opacity: 0;
+    animation: fadeUp 1s ease 1.1s forwards;
+  }
+
+  .divider-ornament::before,
+  .divider-ornament::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-light));
+  }
+  .divider-ornament::after {
+    background: linear-gradient(to left, transparent, var(--gold-light));
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--text-mid);
+    font-style: italic;
+    max-width: 440px;
+    margin: 0 auto 32px;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.2s forwards;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 16px 44px;
+    background: linear-gradient(135deg, var(--rose) 0%, #e87b9a 100%);
+    color: white;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 60px;
+    box-shadow: 0 6px 30px rgba(212,132,154,0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.4s forwards;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 40px rgba(212,132,154,0.5);
+  }
+
+  /* Floating illustrations around hero */
+  .float-illo {
+    position: absolute;
+    pointer-events: none;
+    animation: floatGently 6s ease-in-out infinite;
+    opacity: 0;
+    animation: fadeIn 1.5s ease forwards, floatGently 6s ease-in-out infinite;
+  }
+
+  @keyframes floatGently {
+    0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+    50% { transform: translateY(-10px) rotate(var(--rot, 0deg)); }
+  }
+
+  .fi-1 { top: 8%; left: 2%; width: 140px; --rot: -8deg; animation-delay: 1.5s, 0s; animation-duration: 1s, 7s; }
+  .fi-2 { top: 5%; right: 2%; width: 120px; --rot: 6deg; animation-delay: 1.8s, 1s; animation-duration: 1s, 8s; }
+  .fi-3 { bottom: 8%; left: 3%; width: 110px; --rot: 5deg; animation-delay: 2s, 2s; animation-duration: 1s, 9s; }
+  .fi-4 { bottom: 10%; right: 3%; width: 130px; --rot: -4deg; animation-delay: 2.2s, 0.5s; animation-duration: 1s, 7.5s; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===================== DETAILS ===================== */
+  .details {
+    padding: 100px 20px;
+    background: linear-gradient(180deg, #fce8ee 0%, var(--powder) 100%);
+    position: relative;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .section-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-style: italic;
+    color: var(--text-dark);
+  }
+
+  .details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .detail-card {
+    background: rgba(255,249,245,0.85);
+    border: 1px solid rgba(201,169,110,0.3);
+    border-radius: 4px;
+    padding: 40px 28px;
+    text-align: center;
+    position: relative;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 30px rgba(201,169,110,0.1);
+  }
+
+  .detail-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 50px rgba(201,169,110,0.2);
+  }
+
+  .detail-card::before {
+    content: '';
+    position: absolute;
+    top: 8px; left: 8px; right: 8px; bottom: 8px;
+    border: 0.5px solid rgba(201,169,110,0.2);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .detail-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--rose);
+  }
+
+  .detail-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .detail-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  .detail-note {
+    font-size: 14px;
+    color: var(--text-light);
+    font-style: italic;
+  }
+
+  /* Dress code tags */
+  .dress-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  .dress-tag {
+    background: var(--blush);
+    color: var(--text-mid);
+    padding: 4px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* ===================== SURPRISE ===================== */
+  .surprise {
+    padding: 100px 20px;
+    background: linear-gradient(160deg, var(--cream) 0%, var(--mint) 60%, var(--powder) 100%);
+    text-align: center;
+    position: relative;
+  }
+
+  .letter-card {
+    max-width: 620px;
+    margin: 0 auto;
+    background: rgba(255,249,245,0.9);
+    border: 1px solid rgba(201,169,110,0.25);
+    border-radius: 4px;
+    padding: 60px 48px;
+    position: relative;
+    box-shadow: 0 8px 60px rgba(0,0,0,0.06);
+  }
+
+  .letter-card::before {
+    content: '';
+    position: absolute;
+    top: 12px; left: 12px; right: 12px; bottom: 12px;
+    border: 0.5px solid rgba(201,169,110,0.15);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .letter-bow {
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    color: var(--rose);
+    filter: drop-shadow(0 2px 6px rgba(212,132,154,0.3));
+  }
+
+  .letter-opening {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    color: var(--rose);
+    margin-bottom: 24px;
+  }
+
+  .letter-body {
+    font-size: 18px;
+    line-height: 1.9;
+    color: var(--text-mid);
+    font-style: italic;
+  }
+
+  .letter-body strong {
+    color: var(--text-dark);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  .letter-signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+    color: var(--rose);
+    margin-top: 32px;
+  }
+
+  /* Hearts decorations */
+  .hearts-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 32px 0 0;
+    color: var(--blush);
+    font-size: 20px;
+  }
+
+  .heart-pulse {
+    animation: heartbeat 2s ease-in-out infinite;
+  }
+
+  .heart-pulse:nth-child(2) { animation-delay: 0.3s; }
+  .heart-pulse:nth-child(3) { animation-delay: 0.6s; }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    30% { transform: scale(1.3); }
+    60% { transform: scale(1); }
+  }
+
+  /* ===================== CTA ===================== */
+  .cta-section {
+    padding: 100px 20px;
+    background: linear-gradient(170deg, var(--powder) 0%, #fce8ee 50%, var(--peach) 100%);
+    text-align: center;
+    position: relative;
+  }
+
+  .cta-inner {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-style: italic;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+  }
+
+  .cta-subtitle {
+    font-size: 17px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+
+  .btn-telegram {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 48px;
+    background: linear-gradient(135deg, #c8ddd4 0%, #a8cfc4 100%);
+    color: var(--text-dark);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 60px;
+    box-shadow: 0 6px 30px rgba(168,207,196,0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(201,169,110,0.2);
+  }
+
+  .btn-telegram:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 40px rgba(168,207,196,0.6);
+  }
+
+  /* ===================== FOOTER ===================== */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--cream);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--text-light);
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* ===================== SCROLL REVEAL ===================== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ===================== MOBILE ===================== */
+  @media (max-width: 600px) {
+    .hero-frame { padding: 36px 24px; }
+    .letter-card { padding: 50px 28px; }
+    .fi-3, .fi-4 { display: none; }
+    .fi-1 { width: 90px; }
+    .fi-2 { width: 80px; }
+    .details-grid { grid-template-columns: 1fr; max-width: 340px; }
+  }
+
+  /* ===================== GIRLS SECTION ===================== */
+  .girls-section {
+    padding: 80px 20px 60px;
+    background: linear-gradient(180deg, var(--powder) 0%, #fce8ee 50%, var(--cream) 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .girls-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 10px;
+    max-width: 980px;
+    margin: 40px auto 0;
+    flex-wrap: wrap;
+  }
+
+  .girl-figure {
+    flex: 0 0 auto;
+    transition: transform 0.5s cubic-bezier(.34,1.56,.64,1);
+    cursor: default;
+  }
+
+  .girl-figure:hover {
+    transform: translateY(-14px) scale(1.05);
+  }
+
+  .girl-figure svg {
+    filter: drop-shadow(0 10px 24px rgba(212,132,154,0.18));
+  }
+
+  .girls-caption {
+    font-family: 'Dancing Script', cursive;
+    font-size: 20px;
+    color: var(--rose);
+    margin-top: 32px;
+    opacity: 0.8;
+  }
+  .confetti-piece {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    animation: confettiFall 2s ease-in forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(400px) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<div class="petals-container" id="petals"></div>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+
+  <!-- Background large illustration -->
+  <svg class="hero-bg-illustration" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Large floral wreath background -->
+    <circle cx="600" cy="400" r="340" stroke="#d4849a" stroke-width="0.5" stroke-dasharray="4 6"/>
+    <circle cx="600" cy="400" r="360" stroke="#c9a96e" stroke-width="0.3" stroke-dasharray="2 8"/>
+    <!-- Roses scattered -->
+    <g opacity="0.5">
+      <path d="M100 150 Q110 130 120 150 Q130 130 140 150 Q130 170 120 160 Q110 170 100 150Z" stroke="#d4849a" stroke-width="1" fill="none"/>
+      <path d="M120 150 Q120 140 115 135 M120 150 Q120 140 125 135" stroke="#d4849a" stroke-width="0.8" fill="none"/>
+      <circle cx="120" cy="148" r="3" stroke="#d4849a" stroke-width="0.8" fill="none"/>
+    </g>
+    <g opacity="0.5" transform="translate(1050 200) scale(1.3)">
+      <path d="M0 0 Q10 -20 20 0 Q30 -20 40 0 Q30 20 20 10 Q10 20 0 0Z" stroke="#c9a96e" stroke-width="1" fill="none"/>
+      <circle cx="20" cy="-2" r="3" stroke="#c9a96e" stroke-width="0.8" fill="none"/>
+    </g>
+    <!-- Bottom flowers -->
+    <g opacity="0.4" transform="translate(200 650)">
+      <path d="M0 30 Q15 0 30 30 Q15 60 0 30Z" stroke="#d4849a" stroke-width="0.8" fill="none" transform="rotate(0 15 30)"/>
+      <path d="M0 30 Q15 0 30 30 Q15 60 0 30Z" stroke="#d4849a" stroke-width="0.8" fill="none" transform="rotate(60 15 30)"/>
+      <path d="M0 30 Q15 0 30 30 Q15 60 0 30Z" stroke="#d4849a" stroke-width="0.8" fill="none" transform="rotate(120 15 30)"/>
+      <circle cx="15" cy="30" r="6" stroke="#d4849a" stroke-width="0.8" fill="none"/>
+    </g>
+    <g opacity="0.4" transform="translate(950 620) scale(1.2)">
+      <path d="M0 30 Q15 0 30 30 Q15 60 0 30Z" stroke="#c9a96e" stroke-width="0.8" fill="none" transform="rotate(0 15 30)"/>
+      <path d="M0 30 Q15 0 30 30 Q15 60 0 30Z" stroke="#c9a96e" stroke-width="0.8" fill="none" transform="rotate(72 15 30)"/>
+      <path d="M0 30 Q15 0 30 30 Q15 60 0 30Z" stroke="#c9a96e" stroke-width="0.8" fill="none" transform="rotate(144 15 30)"/>
+      <circle cx="15" cy="30" r="6" stroke="#c9a96e" stroke-width="0.8" fill="none"/>
+    </g>
+  </svg>
+
+  <!-- Floating illustrations -->
+  <!-- Champagne tower -->
+  <svg class="float-illo fi-1" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <style>.fi-stroke{stroke:#d4849a;stroke-width:1.2;fill:none;stroke-linecap:round;}</style>
+    <!-- glasses row 1 -->
+    <path class="fi-stroke" d="M50 120 Q50 110 45 100 Q55 105 65 100 Q60 110 60 120Z"/>
+    <line class="fi-stroke" x1="55" y1="120" x2="55" y2="130"/>
+    <line class="fi-stroke" x1="48" y1="130" x2="62" y2="130"/>
+    <!-- glasses row 2 -->
+    <path class="fi-stroke" d="M35 100 Q35 90 30 80 Q40 85 50 80 Q45 90 45 100Z"/>
+    <line class="fi-stroke" x1="40" y1="100" x2="40" y2="110"/>
+    <line class="fi-stroke" x1="33" y1="110" x2="47" y2="110"/>
+    <path class="fi-stroke" d="M65 100 Q65 90 60 80 Q70 85 80 80 Q75 90 75 100Z"/>
+    <line class="fi-stroke" x1="70" y1="100" x2="70" y2="110"/>
+    <line class="fi-stroke" x1="63" y1="110" x2="77" y2="110"/>
+    <!-- bottles pouring -->
+    <path class="fi-stroke" d="M15 60 L15 50 Q15 45 20 45 L30 45 Q35 45 35 50 L35 60"/>
+    <path class="fi-stroke" d="M35 55 Q45 65 45 80"/>
+    <!-- bubbles -->
+    <circle cx="48" cy="95" r="1.5" stroke="#c9a96e" stroke-width="0.8"/>
+    <circle cx="52" cy="92" r="1" stroke="#c9a96e" stroke-width="0.8"/>
+    <circle cx="68" cy="90" r="1.5" stroke="#c9a96e" stroke-width="0.8"/>
+    <!-- bow on bottle -->
+    <path class="fi-stroke" stroke="#c9a96e" d="M18 48 Q13 43 18 40 Q23 43 18 48Z M22 48 Q27 43 22 40 Q17 43 22 48Z"/>
+  </svg>
+
+  <!-- Lady in corset with fan (detailed) -->
+  <svg class="float-illo fi-2" viewBox="0 0 110 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Hair volume/updo -->
+    <path d="M46 32 Q40 18 48 10 Q55 4 64 8 Q74 10 76 20 Q80 30 74 36" stroke="#d4849a" stroke-width="1" fill="rgba(242,196,206,0.25)" stroke-linejoin="round"/>
+    <!-- Hair curls/tendrils -->
+    <path d="M46 32 Q42 26 44 20" stroke="#d4849a" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+    <path d="M74 36 Q79 30 76 22" stroke="#d4849a" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+    <path d="M56 6 Q58 1 61 6" stroke="#d4849a" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+    <!-- Hair ornament / rose -->
+    <path d="M66 9 Q63 6 60 9 Q63 13 66 9Z" stroke="#d4849a" stroke-width="0.7" fill="rgba(242,196,206,0.5)"/>
+    <path d="M68 11 Q65 8 62 11 Q65 15 68 11Z" stroke="#d4849a" stroke-width="0.7" fill="rgba(242,196,206,0.4)"/>
+    <!-- Head -->
+    <ellipse cx="60" cy="34" rx="15" ry="18" stroke="#d4849a" stroke-width="1.2" fill="rgba(253,246,240,0.8)"/>
+    <!-- Face details: eyes, mouth -->
+    <path d="M53 31 Q55 29 57 31" stroke="#5a3a4a" stroke-width="0.7" fill="none" stroke-linecap="round"/>
+    <path d="M63 31 Q65 29 67 31" stroke="#5a3a4a" stroke-width="0.7" fill="none" stroke-linecap="round"/>
+    <path d="M57 37 Q60 40 63 37" stroke="#d4849a" stroke-width="0.7" fill="none" stroke-linecap="round"/>
+    <circle cx="54" cy="30" r="1.2" fill="#5a3a4a" opacity="0.6"/>
+    <circle cx="66" cy="30" r="1.2" fill="#5a3a4a" opacity="0.6"/>
+    <!-- Neck -->
+    <path d="M55 51 L55 60 M65 51 L65 60" stroke="#d4849a" stroke-width="0.8" fill="none"/>
+    <!-- Pearl choker -->
+    <path d="M53 56 Q60 59 67 56" stroke="#c9a96e" stroke-width="0.6" fill="none"/>
+    <circle cx="56" cy="57" r="1.2" fill="#c9a96e" opacity="0.6"/>
+    <circle cx="60" cy="58" r="1.2" fill="#c9a96e" opacity="0.6"/>
+    <circle cx="64" cy="57" r="1.2" fill="#c9a96e" opacity="0.6"/>
+    <!-- Shoulders / off-shoulder neckline -->
+    <path d="M36 64 Q44 58 55 60 Q60 62 65 60 Q76 58 84 64" stroke="#d4849a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <!-- Corset bodice -->
+    <path d="M38 64 Q34 80 36 96 Q46 102 60 102 Q74 102 84 96 Q86 80 82 64" stroke="#d4849a" stroke-width="1.2" fill="rgba(242,196,206,0.2)" stroke-linejoin="round"/>
+    <!-- Corset boning lines -->
+    <line x1="60" y1="62" x2="60" y2="102" stroke="#d4849a" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.5"/>
+    <line x1="50" y1="63" x2="48" y2="101" stroke="#d4849a" stroke-width="0.4" stroke-dasharray="2 4" opacity="0.4"/>
+    <line x1="70" y1="63" x2="72" y2="101" stroke="#d4849a" stroke-width="0.4" stroke-dasharray="2 4" opacity="0.4"/>
+    <!-- Corset lacing at center -->
+    <path d="M57 68 Q60 66 63 68 M57 73 Q60 71 63 73 M57 78 Q60 76 63 78 M57 83 Q60 81 63 83" stroke="#c9a96e" stroke-width="0.6" fill="none"/>
+    <!-- Waist cinch decoration -->
+    <path d="M42 96 Q60 100 78 96" stroke="#c9a96e" stroke-width="0.8" fill="none"/>
+    <!-- Small bow at waist -->
+    <path d="M57 98 Q54 95 51 97 Q54 100 57 98Z M63 98 Q66 95 69 97 Q66 100 63 98Z" stroke="#d4849a" stroke-width="0.7" fill="rgba(242,196,206,0.5)"/>
+    <!-- Full tutu skirt -->
+    <path d="M36 96 Q22 118 18 150 Q38 148 60 150 Q82 148 102 150 Q98 118 84 96" stroke="#d4849a" stroke-width="1.2" fill="rgba(242,196,206,0.15)" stroke-linejoin="round"/>
+    <!-- Skirt layers/ruffles -->
+    <path d="M22 120 Q40 124 60 122 Q80 124 98 120" stroke="#d4849a" stroke-width="0.6" fill="none"/>
+    <path d="M19 135 Q38 140 60 138 Q82 140 101 135" stroke="#d4849a" stroke-width="0.6" fill="none"/>
+    <path d="M18 148 Q38 154 60 152 Q82 154 102 148" stroke="#d4849a" stroke-width="0.5" fill="none"/>
+    <!-- Left arm down -->
+    <path d="M38 68 Q30 80 28 95 Q30 97 33 97 Q35 82 42 72" stroke="#d4849a" stroke-width="1" fill="rgba(253,246,240,0.6)" stroke-linecap="round"/>
+    <!-- Right arm holding fan -->
+    <path d="M82 68 Q90 76 92 88" stroke="#d4849a" stroke-width="1" fill="none" stroke-linecap="round"/>
+    <!-- Fan (right side) -->
+    <path d="M92 88 Q82 68 96 56 Q102 72 92 88Z" stroke="#d4849a" stroke-width="1" fill="rgba(242,196,206,0.2)"/>
+    <path d="M92 88 Q86 66 98 58" stroke="#d4849a" stroke-width="0.5" fill="none"/>
+    <path d="M92 88 Q89 66 99 60" stroke="#d4849a" stroke-width="0.5" fill="none"/>
+    <path d="M92 88 Q93 66 100 62" stroke="#d4849a" stroke-width="0.5" fill="none"/>
+    <path d="M82 68 Q86 62 96 57" stroke="#c9a96e" stroke-width="0.5" fill="none" stroke-dasharray="1 2"/>
+    <!-- Glove on left arm -->
+    <path d="M28 92 Q29 96 33 97 Q36 97 37 94" stroke="#c9a96e" stroke-width="0.6" fill="none"/>
+    <!-- Small hearts floating -->
+    <path d="M20 75 Q18 72 15 75 Q18 79 20 75Z" stroke="#c9a96e" stroke-width="0.7" fill="rgba(201,169,110,0.2)"/>
+    <path d="M99 40 Q97 37 94 40 Q97 44 99 40Z" stroke="#d4849a" stroke-width="0.7" fill="rgba(242,196,206,0.3)"/>
+    <!-- Feet/shoes peeking -->
+    <path d="M42 150 Q38 155 36 160 Q40 162 44 160 Q46 155 48 150" stroke="#d4849a" stroke-width="0.8" fill="rgba(242,196,206,0.3)" stroke-linecap="round"/>
+    <path d="M78 150 Q82 155 84 160 Q80 162 76 160 Q74 155 72 150" stroke="#d4849a" stroke-width="0.8" fill="rgba(242,196,206,0.3)" stroke-linecap="round"/>
+    <!-- Heel detail -->
+    <line x1="37" y1="159" x2="37" y2="165" stroke="#d4849a" stroke-width="0.8"/>
+    <line x1="83" y1="159" x2="83" y2="165" stroke="#d4849a" stroke-width="0.8"/>
+  </svg>
+
+  <!-- Bow decoration -->
+  <svg class="float-illo fi-3" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M60 40 Q40 20 20 25 Q15 40 20 55 Q40 60 60 40Z" stroke="#d4849a" stroke-width="1.5" fill="rgba(242,196,206,0.3)" stroke-linejoin="round"/>
+    <path d="M60 40 Q80 20 100 25 Q105 40 100 55 Q80 60 60 40Z" stroke="#d4849a" stroke-width="1.5" fill="rgba(242,196,206,0.3)" stroke-linejoin="round"/>
+    <path d="M55 38 Q58 36 65 38 Q62 42 55 42 Q52 40 55 38Z" stroke="#d4849a" stroke-width="1" fill="rgba(242,196,206,0.5)"/>
+    <!-- Ribbon tails -->
+    <path d="M57 42 Q45 55 40 70" stroke="#d4849a" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+    <path d="M63 42 Q75 55 80 70" stroke="#d4849a" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+    <!-- Inner detail -->
+    <path d="M60 40 Q45 28 28 30" stroke="#c9a96e" stroke-width="0.5" fill="none" stroke-dasharray="2 3"/>
+    <path d="M60 40 Q75 28 92 30" stroke="#c9a96e" stroke-width="0.5" fill="none" stroke-dasharray="2 3"/>
+  </svg>
+
+  <!-- Flowers bouquet -->
+  <svg class="float-illo fi-4" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <style>.fs{stroke:#d4849a;stroke-width:1.2;fill:none;stroke-linecap:round;}</style>
+    <!-- stems -->
+    <path class="fs" d="M60 140 Q55 100 50 80"/>
+    <path class="fs" d="M60 140 Q60 100 65 75"/>
+    <path class="fs" d="M60 140 Q65 100 75 82"/>
+    <path class="fs" d="M60 140 Q50 100 40 78"/>
+    <!-- ribbon on stems -->
+    <path d="M55 120 Q60 125 65 120 Q60 115 55 120Z" stroke="#c9a96e" stroke-width="0.8" fill="rgba(242,196,206,0.4)"/>
+    <!-- flower 1 - center -->
+    <circle class="fs" cx="62" cy="68" r="10"/>
+    <circle cx="62" cy="68" r="4" stroke="#c9a96e" stroke-width="0.8" fill="none"/>
+    <path class="fs" d="M62 58 Q65 62 62 66 Q59 62 62 58Z"/>
+    <path class="fs" d="M62 58 Q65 62 62 66 Q59 62 62 58Z" transform="rotate(60 62 68)"/>
+    <path class="fs" d="M62 58 Q65 62 62 66 Q59 62 62 58Z" transform="rotate(120 62 68)"/>
+    <path class="fs" d="M62 58 Q65 62 62 66 Q59 62 62 58Z" transform="rotate(180 62 68)"/>
+    <path class="fs" d="M62 58 Q65 62 62 66 Q59 62 62 58Z" transform="rotate(240 62 68)"/>
+    <path class="fs" d="M62 58 Q65 62 62 66 Q59 62 62 58Z" transform="rotate(300 62 68)"/>
+    <!-- flower 2 -->
+    <circle stroke="#c9a96e" stroke-width="1" fill="none" cx="45" cy="72" r="8"/>
+    <circle cx="45" cy="72" r="3" stroke="#d4849a" stroke-width="0.6" fill="none"/>
+    <path d="M45 64 Q48 68 45 71 Q42 68 45 64Z" stroke="#c9a96e" stroke-width="0.8" fill="none"/>
+    <path d="M45 64 Q48 68 45 71 Q42 68 45 64Z" stroke="#c9a96e" stroke-width="0.8" fill="none" transform="rotate(90 45 72)"/>
+    <path d="M45 64 Q48 68 45 71 Q42 68 45 64Z" stroke="#c9a96e" stroke-width="0.8" fill="none" transform="rotate(180 45 72)"/>
+    <path d="M45 64 Q48 68 45 71 Q42 68 45 64Z" stroke="#c9a96e" stroke-width="0.8" fill="none" transform="rotate(270 45 72)"/>
+    <!-- flower 3 -->
+    <circle stroke="#d4849a" stroke-width="1" fill="none" cx="78" cy="75" r="7"/>
+    <circle cx="78" cy="75" r="3" stroke="#c9a96e" stroke-width="0.6" fill="none"/>
+    <!-- leaves -->
+    <path class="fs" stroke="#8ab89a" d="M50 90 Q44 85 46 78"/>
+    <path class="fs" stroke="#8ab89a" d="M68 95 Q75 90 73 83"/>
+  </svg>
+
+  <!-- Main content -->
+  <div class="hero-inner">
+    <div class="envelope-tag">✦ Личное приглашение ✦</div>
+
+    <div class="hero-frame">
+      <!-- Corner ornaments -->
+      <svg class="corner-ornament tl" viewBox="0 0 32 32" fill="none">
+        <path d="M2 2 L2 14 Q2 20 8 24 L20 30" stroke="currentColor" stroke-width="0.8" fill="none"/>
+        <path d="M2 2 L14 2 Q20 2 24 8 L30 20" stroke="currentColor" stroke-width="0.8" fill="none"/>
+        <circle cx="2" cy="2" r="2" fill="currentColor" opacity="0.5"/>
+        <path d="M8 2 Q5 5 2 8" stroke="currentColor" stroke-width="0.5" fill="none"/>
+      </svg>
+      <svg class="corner-ornament tr" viewBox="0 0 32 32" fill="none">
+        <path d="M2 2 L2 14 Q2 20 8 24 L20 30" stroke="currentColor" stroke-width="0.8" fill="none"/>
+        <path d="M2 2 L14 2 Q20 2 24 8 L30 20" stroke="currentColor" stroke-width="0.8" fill="none"/>
+        <circle cx="2" cy="2" r="2" fill="currentColor" opacity="0.5"/>
+        <path d="M8 2 Q5 5 2 8" stroke="currentColor" stroke-width="0.5" fill="none"/>
+      </svg>
+      <svg class="corner-ornament bl" viewBox="0 0 32 32" fill="none">
+        <path d="M2 2 L2 14 Q2 20 8 24 L20 30" stroke="currentColor" stroke-width="0.8" fill="none"/>
+        <path d="M2 2 L14 2 Q20 2 24 8 L30 20" stroke="currentColor" stroke-width="0.8" fill="none"/>
+        <circle cx="2" cy="2" r="2" fill="currentColor" opacity="0.5"/>
+        <path d="M8 2 Q5 5 2 8" stroke="currentColor" stroke-width="0.5" fill="none"/>
+      </svg>
+      <svg class="corner-ornament br" viewBox="0 0 32 32" fill="none">
+        <path d="M2 2 L2 14 Q2 20 8 24 L20 30" stroke="currentColor" stroke-width="0.8" fill="none"/>
+        <path d="M2 2 L14 2 Q20 2 24 8 L30 20" stroke="currentColor" stroke-width="0.8" fill="none"/>
+        <circle cx="2" cy="2" r="2" fill="currentColor" opacity="0.5"/>
+        <path d="M8 2 Q5 5 2 8" stroke="currentColor" stroke-width="0.5" fill="none"/>
+      </svg>
+
+      <div class="hero-pretitle">Дорогая наша невеста</div>
+
+      <h1 class="hero-title">
+        Тебя ждёт<br>
+        <em>кое-что особенное</em>
+        <span>Девичник</span>
+      </h1>
+
+      <div class="divider-ornament">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M9 1 L10.5 7 L16 7 L11.5 10.5 L13 16.5 L9 13 L5 16.5 L6.5 10.5 L2 7 L7.5 7Z" stroke="currentColor" stroke-width="0.8" fill="rgba(201,169,110,0.2)"/>
+        </svg>
+      </div>
+
+      <p class="hero-subtitle">
+        Мы готовили это с любовью и щепоткой тайны.<br>
+        Всё, что тебе нужно — принять приглашение<br>и довериться нам ✨
+      </p>
+
+      <button class="btn-primary" onclick="launchConfetti(this)">
+        Принять приглашение 🎀
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DETAILS ===================== -->
+<section class="details">
+  <div class="section-header reveal">
+    <span class="section-label">✦ les détails ✦</span>
+    <h2 class="section-title">Что тебе нужно знать</h2>
+  </div>
+
+  <div class="details-grid">
+    <!-- Date -->
+    <div class="detail-card reveal reveal-delay-1">
+      <div class="detail-icon">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <rect x="6" y="10" width="36" height="32" rx="2" stroke="#d4849a" stroke-width="1.5"/>
+          <line x1="6" y1="18" x2="42" y2="18" stroke="#d4849a" stroke-width="1"/>
+          <line x1="16" y1="6" x2="16" y2="14" stroke="#d4849a" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="32" y1="6" x2="32" y2="14" stroke="#d4849a" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M13 25 L15 27 L19 23" stroke="#c9a96e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="26" y="28" font-size="6" fill="#d4849a" text-anchor="middle" font-family="Cormorant Garamond, serif">16–17</text>
+          <text x="26" y="35" font-size="5" fill="#c9a96e" text-anchor="middle" font-family="Cormorant Garamond, serif">мая</text>
+        </svg>
+      </div>
+      <div class="detail-label">Когда</div>
+      <div class="detail-value">16 — 17 мая</div>
+      <div class="detail-note">Два дня твоего праздника<br>целиком посвящены тебе</div>
+    </div>
+
+    <!-- Place -->
+    <div class="detail-card reveal reveal-delay-2">
+      <div class="detail-icon">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <path d="M24 6 C15 6 10 13 10 20 C10 30 24 42 24 42 C24 42 38 30 38 20 C38 13 33 6 24 6Z" stroke="#d4849a" stroke-width="1.5" fill="rgba(242,196,206,0.2)"/>
+          <circle cx="24" cy="20" r="5" stroke="#c9a96e" stroke-width="1"/>
+          <!-- Question mark inside -->
+          <text x="24" y="23.5" font-size="8" fill="#d4849a" text-anchor="middle" font-family="Playfair Display, serif">?</text>
+        </svg>
+      </div>
+      <div class="detail-label">Где</div>
+      <div class="detail-value">Секрет 🎀</div>
+      <div class="detail-note">Узнаешь совсем скоро —<br>мы сами за тобой приедем</div>
+    </div>
+
+    <!-- Dress code -->
+    <div class="detail-card reveal reveal-delay-3">
+      <div class="detail-icon">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <!-- corset/dress icon -->
+          <path d="M16 10 Q16 8 20 8 L28 8 Q32 8 32 10 L34 18 Q36 22 36 26 L36 40 L12 40 L12 26 Q12 22 14 18Z" stroke="#d4849a" stroke-width="1.2" fill="rgba(242,196,206,0.15)"/>
+          <path d="M18 10 Q22 14 24 10 Q26 14 30 10" stroke="#d4849a" stroke-width="0.8" fill="none"/>
+          <path d="M16 20 L32 20" stroke="#c9a96e" stroke-width="0.6"/>
+          <path d="M18 25 L30 25 M18 30 L30 30 M18 35 L30 35" stroke="#c9a96e" stroke-width="0.4" stroke-dasharray="2 2"/>
+          <!-- bow at top -->
+          <path d="M22 8 Q20 5 18 7 Q20 9 22 8Z M22 8 Q24 5 26 7 Q24 9 22 8Z" stroke="#d4849a" stroke-width="0.8" fill="rgba(242,196,206,0.4)"/>
+        </svg>
+      </div>
+      <div class="detail-label">Дресс-код</div>
+      <div class="detail-value">Coquette</div>
+      <div class="dress-tags">
+        <span class="dress-tag">🌸 розовый</span>
+        <span class="dress-tag">🤍 кремовый</span>
+        <span class="dress-tag">✨ корсет</span>
+        <span class="dress-tag">🎀 банты</span>
+        <span class="dress-tag">💎 жемчуг</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GIRLS SECTION ===================== -->
+<section class="girls-section">
+  <div class="section-header reveal">
+    <span class="section-label">✦ les filles ✦</span>
+    <h2 class="section-title">Твои девочки уже готовы</h2>
+  </div>
+
+  <div class="girls-row">
+
+    <!-- GIRL 1: Standing tall, corset + huge puffy skirt, champagne raised -->
+    <div class="girl-figure reveal reveal-delay-1">
+      <svg width="170" height="340" viewBox="0 0 100 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#d4849a" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <!-- Hair updo voluminous -->
+        <path d="M42 14 C36 8 36 2 44 0 C50-2 58-1 62 3 C68 8 66 16 60 18" stroke-width="1.4" fill="rgba(212,132,154,0.18)"/>
+        <path d="M44 0 C46-4 52-5 56-2" stroke-width="1"/>
+        <path d="M60 3 C64 0 68 2 66 7" stroke-width="0.9"/>
+        <!-- hair pin / rose -->
+        <path d="M52 1 C49-1 46 1 49 4 C52 7 55 5 52 1Z" stroke-width="0.8" fill="rgba(212,132,154,0.35)"/>
+        <!-- tendrils -->
+        <path d="M42 14 C38 18 38 24 40 28" stroke-width="0.8"/>
+        <path d="M60 18 C64 22 63 28 61 32" stroke-width="0.8"/>
+        <!-- Head -->
+        <ellipse cx="51" cy="22" rx="12" ry="14" stroke-width="1.4" fill="rgba(253,248,245,0.92)"/>
+        <!-- Brow + eye left (cat-eye) -->
+        <path d="M43 18 C45 16 48 17 47 19" stroke-width="0.9"/>
+        <path d="M43 19 C44 17 47 17 47 19" stroke-width="1.1"/>
+        <!-- Brow + eye right -->
+        <path d="M55 18 C57 16 60 17 59 19" stroke-width="0.9"/>
+        <path d="M55 19 C56 17 59 17 59 19" stroke-width="1.1"/>
+        <!-- Lashes -->
+        <line x1="43" y1="18" x2="41" y2="15" stroke-width="0.6"/>
+        <line x1="45" y1="17" x2="44" y2="14" stroke-width="0.6"/>
+        <line x1="58" y1="17" x2="57" y2="14" stroke-width="0.6"/>
+        <line x1="60" y1="18" x2="62" y2="15" stroke-width="0.6"/>
+        <!-- Pupils -->
+        <circle cx="45" cy="19" r="1.4" fill="#5a3a4a" stroke="none"/>
+        <circle cx="57" cy="19" r="1.4" fill="#5a3a4a" stroke="none"/>
+        <!-- Nose small -->
+        <path d="M50 25 C50 27 51 27 52 25" stroke-width="0.6"/>
+        <!-- Lips full -->
+        <path d="M46 30 C48 28 54 28 56 30" stroke-width="0.8"/>
+        <path d="M46 30 C48 33 54 33 56 30" stroke-width="1.1" fill="rgba(212,132,154,0.28)"/>
+        <!-- blush -->
+        <circle cx="43" cy="26" r="4" fill="rgba(242,196,206,0.28)" stroke="none"/>
+        <circle cx="59" cy="26" r="4" fill="rgba(242,196,206,0.28)" stroke="none"/>
+        <!-- Neck, long -->
+        <path d="M47 35 L47 46 M55 35 L55 46" stroke-width="0.9"/>
+        <!-- Pearl choker -->
+        <path d="M44 42 C47 44 55 44 58 42" stroke-width="0.5"/>
+        <circle cx="46" cy="43" r="1.1" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.4"/>
+        <circle cx="49" cy="44" r="1.1" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.4"/>
+        <circle cx="52" cy="44" r="1.1" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.4"/>
+        <circle cx="55" cy="44" r="1.1" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.4"/>
+        <circle cx="58" cy="43" r="1.1" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.4"/>
+        <!-- Sweetheart neckline + off shoulder -->
+        <path d="M22 50 C32 44 44 48 48 50 C50 51 52 51 54 50 C58 48 70 44 80 50" stroke-width="1.4"/>
+        <!-- Corset — tight fitted bodice -->
+        <path d="M24 50 C20 62 20 72 22 82 C34 88 68 88 78 82 C80 72 80 62 76 50" stroke-width="1.4" fill="rgba(242,196,206,0.12)"/>
+        <!-- Corset boning — delicate vertical lines -->
+        <line x1="51" y1="51" x2="51" y2="88" stroke-width="0.45" stroke-dasharray="2.5 2.5" stroke="#c9a96e" opacity="0.5"/>
+        <line x1="43" y1="52" x2="42" y2="87" stroke-width="0.35" stroke-dasharray="2 3" opacity="0.35"/>
+        <line x1="59" y1="52" x2="60" y2="87" stroke-width="0.35" stroke-dasharray="2 3" opacity="0.35"/>
+        <!-- Corset lacing ribbon cross -->
+        <path d="M48 58 L49 62 L53 62 L54 58" stroke="#c9a96e" stroke-width="0.7"/>
+        <path d="M48 65 L49 69 L53 69 L54 65" stroke="#c9a96e" stroke-width="0.7"/>
+        <path d="M48 72 L49 76 L53 76 L54 72" stroke="#c9a96e" stroke-width="0.7"/>
+        <!-- Waist nip — extra cinch line -->
+        <path d="M23 74 C34 78 68 78 79 74" stroke-width="0.6" stroke="#c9a96e" opacity="0.4"/>
+        <!-- Waist bow -->
+        <path d="M47 85 C43 81 38 83 42 87 C46 91 49 87 47 85Z M55 85 C59 81 64 83 60 87 C56 91 53 87 55 85Z" stroke-width="0.9" fill="rgba(242,196,206,0.45)"/>
+        <ellipse cx="51" cy="85" rx="3.5" ry="2.5" stroke-width="0.8" fill="rgba(242,196,206,0.55)"/>
+        <!-- Giant puffy skirt — layers -->
+        <path d="M22 82 C10 100 6 130 6 162 C22 166 38 168 51 168 C64 168 80 166 96 162 C96 130 92 100 80 82" stroke-width="1.4" fill="rgba(242,196,206,0.1)"/>
+        <!-- Skirt ruffle 1 -->
+        <path d="M8 112 C24 118 38 120 51 120 C64 120 78 118 94 112" stroke-width="0.8"/>
+        <!-- Skirt ruffle 2 -->
+        <path d="M7 136 C22 143 38 145 51 145 C64 145 80 143 95 136" stroke-width="0.8"/>
+        <!-- Skirt ruffle 3 -->
+        <path d="M6 158 C22 165 38 167 51 167 C64 167 80 165 96 158" stroke-width="0.5"/>
+        <!-- Skirt inner volume lines (petticoat) -->
+        <path d="M22 82 C18 100 14 128 12 160" stroke-width="0.4" opacity="0.3"/>
+        <path d="M80 82 C84 100 88 128 90 160" stroke-width="0.4" opacity="0.3"/>
+        <!-- Left shoulder arm — down -->
+        <path d="M24 52 C14 60 10 72 10 86" stroke-width="1.2"/>
+        <path d="M10 86 C9 96 10 108 12 116" stroke-width="1.1"/>
+        <!-- Glove left -->
+        <path d="M12 116 C10 126 11 134 14 136 C17 138 19 134 18 124 C17 120 16 118 14 116" stroke-width="0.9" fill="rgba(242,196,206,0.2)"/>
+        <!-- Glove bow -->
+        <path d="M10 130 C8 127 6 129 8 132 C10 135 12 132 10 130Z M14 130 C16 127 18 129 16 132 C14 135 12 132 14 130Z" stroke-width="0.6" stroke="#c9a96e" fill="rgba(201,169,110,0.2)"/>
+        <!-- Right arm raised — holding champagne -->
+        <path d="M78 52 C88 58 93 68 94 80" stroke-width="1.2"/>
+        <path d="M94 80 C96 90 95 100 92 108" stroke-width="1.1"/>
+        <!-- Champagne coupe -->
+        <path d="M84 94 C82 84 98 80 100 86 C102 94 96 100 84 94Z" stroke-width="1.1" fill="rgba(253,248,245,0.4)"/>
+        <line x1="92" y1="100" x2="92" y2="112" stroke-width="0.9"/>
+        <path d="M87 112 L97 112" stroke-width="0.9"/>
+        <!-- Bubbles -->
+        <circle cx="88" cy="90" r="0.9" fill="#c9a96e" stroke="none" opacity="0.5"/>
+        <circle cx="93" cy="86" r="0.7" fill="#c9a96e" stroke="none" opacity="0.5"/>
+        <circle cx="96" cy="91" r="1.1" fill="#c9a96e" stroke="none" opacity="0.4"/>
+        <!-- Heart + star -->
+        <path d="M4 95 C3 93 1 93 1 95 C1 97 3 99 4 99 C5 99 7 97 7 95 C7 93 5 93 4 95Z" stroke-width="0.7" fill="rgba(242,196,206,0.4)"/>
+        <path d="M98 56 L99 53 L100 56 L103 57 L100 58 L99 61 L98 58 L95 57Z" stroke-width="0.6" fill="rgba(201,169,110,0.25)"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- GIRL 2: IN giant champagne coupe — like the reference! -->
+    <div class="girl-figure reveal reveal-delay-2" style="z-index:2; margin:0 -5px;">
+      <svg width="220" height="350" viewBox="0 0 140 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#d4849a" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <!-- Sparkle top -->
+        <path d="M20 18 L21 14 L22 18 L26 19 L22 20 L21 24 L20 20 L16 19Z" stroke-width="0.7" fill="rgba(201,169,110,0.22)"/>
+        <path d="M118 10 L119 7 L120 10 L123 11 L120 12 L119 15 L118 12 L115 11Z" stroke-width="0.6" fill="rgba(242,196,206,0.3)"/>
+        <!-- Curly hair — loose and wild -->
+        <path d="M52 22 C44 14 44 6 52 4 C58 2 66 2 70 8 C76 16 72 24 66 26" stroke-width="1.4" fill="rgba(212,132,154,0.15)"/>
+        <!-- Curls detail -->
+        <path d="M52 4 C48 0 44 2 46 8" stroke-width="1"/>
+        <path d="M70 8 C76 4 78 10 74 14" stroke-width="1"/>
+        <path d="M56 3 C55-1 59-2 60 2" stroke-width="0.8"/>
+        <path d="M50 22 C44 26 42 34 44 40" stroke-width="1"/>
+        <path d="M66 26 C72 30 74 38 72 44" stroke-width="1"/>
+        <!-- Flower/wreath in hair -->
+        <circle cx="58" cy="4" r="3.5" stroke-width="0.9" fill="rgba(242,196,206,0.3)"/>
+        <circle cx="58" cy="4" r="1.4" stroke="#c9a96e" stroke-width="0.6" fill="rgba(201,169,110,0.3)"/>
+        <circle cx="65" cy="2" r="2.8" stroke="#c9a96e" stroke-width="0.9" fill="rgba(201,169,110,0.2)"/>
+        <!-- Head -->
+        <ellipse cx="59" cy="30" rx="14" ry="16" stroke-width="1.4" fill="rgba(253,248,245,0.94)"/>
+        <!-- Face — slightly looking up, playful -->
+        <path d="M51 27 C53 24 57 25 56 28" stroke-width="1.1"/>
+        <path d="M62 27 C64 24 68 25 67 28" stroke-width="1.1"/>
+        <circle cx="53" cy="27" r="1.6" fill="#5a3a4a" stroke="none"/>
+        <circle cx="64" cy="27" r="1.6" fill="#5a3a4a" stroke="none"/>
+        <circle cx="52" cy="26" r="0.7" fill="white" stroke="none"/>
+        <circle cx="63" cy="26" r="0.7" fill="white" stroke="none"/>
+        <!-- Lashes -->
+        <line x1="50" y1="26" x2="47" y2="23" stroke-width="0.6"/>
+        <line x1="53" y1="25" x2="51" y2="22" stroke-width="0.6"/>
+        <line x1="63" y1="25" x2="61" y2="22" stroke-width="0.6"/>
+        <line x1="66" y1="26" x2="68" y2="23" stroke-width="0.6"/>
+        <!-- Nose -->
+        <path d="M57 34 C58 36 59 36 60 34" stroke-width="0.6"/>
+        <!-- Big smile -->
+        <path d="M53 40 C56 38 62 38 65 40" stroke-width="0.7"/>
+        <path d="M53 40 C56 44 62 44 65 40" stroke-width="1.2" fill="rgba(212,132,154,0.25)"/>
+        <!-- Blush -->
+        <circle cx="49" cy="36" r="5.5" fill="rgba(242,196,206,0.25)" stroke="none"/>
+        <circle cx="69" cy="36" r="5.5" fill="rgba(242,196,206,0.25)" stroke="none"/>
+        <!-- Neck -->
+        <path d="M54 45 L53 55 M64 45 L65 55" stroke-width="1"/>
+        <!-- Pearl necklace -->
+        <circle cx="52" cy="52" r="1.3" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.4"/>
+        <circle cx="56" cy="54" r="1.3" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.4"/>
+        <circle cx="60" cy="55" r="1.3" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.4"/>
+        <circle cx="64" cy="54" r="1.3" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.4"/>
+        <circle cx="68" cy="52" r="1.3" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.4"/>
+        <!-- Off-shoulder sweetheart -->
+        <path d="M18 62 C30 54 48 58 53 62 C56 64 62 64 65 62 C70 58 88 54 102 62" stroke-width="1.5"/>
+        <!-- Corset -->
+        <path d="M20 62 C16 74 16 84 18 96 C32 102 86 102 102 96 C104 84 104 74 100 62" stroke-width="1.4" fill="rgba(242,196,206,0.12)"/>
+        <!-- Boning -->
+        <line x1="60" y1="63" x2="60" y2="102" stroke-width="0.4" stroke-dasharray="2.5 2.5" stroke="#c9a96e" opacity="0.45"/>
+        <line x1="50" y1="64" x2="49" y2="101" stroke-width="0.35" stroke-dasharray="2 3" opacity="0.3"/>
+        <line x1="70" y1="64" x2="71" y2="101" stroke-width="0.35" stroke-dasharray="2 3" opacity="0.3"/>
+        <!-- Lacing -->
+        <path d="M57 70 L58 75 L62 75 L63 70" stroke="#c9a96e" stroke-width="0.8"/>
+        <path d="M57 78 L58 83 L62 83 L63 78" stroke="#c9a96e" stroke-width="0.8"/>
+        <path d="M57 86 L58 91 L62 91 L63 86" stroke="#c9a96e" stroke-width="0.8"/>
+        <!-- Shoulder puff ruffles -->
+        <path d="M20 62 C12 54 14 46 22 48 C30 50 26 60 20 62Z" stroke-width="1" fill="rgba(242,196,206,0.22)"/>
+        <path d="M100 62 C108 54 106 46 98 48 C90 50 94 60 100 62Z" stroke-width="1" fill="rgba(242,196,206,0.22)"/>
+        <!-- THE GIANT COUPE GLASS — she sits inside! -->
+        <!-- Glass rim (she sits on/in it) -->
+        <path d="M8 126 C20 108 100 108 112 126 C98 138 80 142 60 142 C40 142 22 138 8 126Z" stroke-width="1.5" fill="rgba(242,196,206,0.1)"/>
+        <!-- Glass stem -->
+        <line x1="60" y1="142" x2="60" y2="172" stroke-width="1.6"/>
+        <!-- Glass base -->
+        <path d="M34 172 L86 172" stroke-width="1.6"/>
+        <!-- Champagne fill inside glass -->
+        <path d="M14 126 C20 116 100 116 106 126" stroke-width="0.6" opacity="0.3" stroke-dasharray="3 3"/>
+        <!-- Bubbles in glass -->
+        <circle cx="42" cy="122" r="1.5" fill="#c9a96e" stroke="none" opacity="0.35"/>
+        <circle cx="55" cy="116" r="1.2" fill="#c9a96e" stroke="none" opacity="0.35"/>
+        <circle cx="70" cy="119" r="2" fill="#c9a96e" stroke="none" opacity="0.28"/>
+        <circle cx="82" cy="124" r="1.2" fill="#c9a96e" stroke="none" opacity="0.35"/>
+        <!-- Bow on stem -->
+        <path d="M54 154 C48 148 42 151 47 157 C52 163 56 157 54 154Z M66 154 C72 148 78 151 73 157 C68 163 64 157 66 154Z" stroke-width="1" fill="rgba(242,196,206,0.45)"/>
+        <ellipse cx="60" cy="154" rx="4.5" ry="3" stroke-width="0.9" fill="rgba(242,196,206,0.55)"/>
+        <!-- LEFT ARM — up, holding small cocktail glass -->
+        <path d="M20 66 C8 76 4 90 6 102" stroke-width="1.3"/>
+        <path d="M6 102 C4 112 5 120 8 126" stroke-width="1.1"/>
+        <!-- Small cocktail/martini glass in hand -->
+        <path d="M-2 94 C0 86 12 84 14 90 L6 102Z" stroke-width="1" fill="rgba(253,248,245,0.35)"/>
+        <line x1="6" y1="102" x2="6" y2="110" stroke-width="0.8"/>
+        <path d="M2 110 L10 110" stroke-width="0.8"/>
+        <!-- Olive in glass -->
+        <circle cx="6" cy="92" r="1.5" fill="rgba(138,184,154,0.6)" stroke="#8ab89a" stroke-width="0.5"/>
+        <!-- RIGHT ARM — extended out/up, playful -->
+        <path d="M100 66 C112 72 120 84 122 98" stroke-width="1.3"/>
+        <!-- Glove right — long satin -->
+        <path d="M122 98 C124 110 122 122 119 128 C116 132 113 130 112 126 C111 122 114 112 114 100 C116 98 119 96 122 98" stroke-width="1" fill="rgba(242,196,206,0.18)"/>
+        <!-- LEGS — dangling out of glass, long and graceful -->
+        <!-- Left leg (kicked forward) -->
+        <path d="M34 130 C28 140 22 156 18 170" stroke-width="1.3"/>
+        <path d="M18 170 C16 178 14 186 16 192 C18 196 22 197 24 194" stroke-width="1.2"/>
+        <!-- Left heel -->
+        <path d="M16 192 C14 196 14 202 18 202 C22 202 24 198 22 194" stroke-width="1" fill="rgba(242,196,206,0.35)"/>
+        <line x1="15" y1="200" x2="15" y2="207" stroke-width="1.1"/>
+        <!-- Right leg (kicked back/up — very pin-up!) -->
+        <path d="M86 130 C96 140 108 148 114 158" stroke-width="1.3"/>
+        <path d="M114 158 C120 166 124 172 122 178 C120 182 116 182 114 179" stroke-width="1.2"/>
+        <!-- Right heel up -->
+        <path d="M122 174 C126 170 130 170 130 176 C130 182 126 184 122 180" stroke-width="1" fill="rgba(242,196,206,0.35)"/>
+        <line x1="129" y1="172" x2="135" y2="168" stroke-width="1.1"/>
+        <!-- Knee hints -->
+        <path d="M22 158 C20 162 22 164 24 162" stroke-width="0.6" opacity="0.4"/>
+        <path d="M116 152 C118 148 120 150 118 154" stroke-width="0.6" opacity="0.4"/>
+        <!-- Small floating hearts -->
+        <path d="M130 60 C129 58 127 58 127 60 C127 62 129 64 130 64 C131 64 133 62 133 60 C133 58 131 58 130 60Z" stroke-width="0.7" fill="rgba(242,196,206,0.45)"/>
+        <path d="M4 78 C3 76 1 76 1 78 C1 80 3 82 4 82 C5 82 7 80 7 78 C7 76 5 76 4 78Z" stroke-width="0.7" fill="rgba(201,169,110,0.35)"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- GIRL 3: Standing, fan behind back, arched pose, full ball gown -->
+    <div class="girl-figure reveal reveal-delay-3">
+      <svg width="180" height="340" viewBox="0 0 110 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#d4849a" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <!-- BIG FAN behind — decorative backdrop -->
+        <path d="M55 90 C20 50 5 10 30 2 C50-4 70 20 55 90Z" stroke-width="1" fill="rgba(242,196,206,0.1)" stroke="#c9a96e"/>
+        <path d="M55 90 C35 48 30 6 50 1" stroke-width="0.5" stroke="#c9a96e" opacity="0.5"/>
+        <path d="M55 90 C42 50 42 8 55 4" stroke-width="0.5" stroke="#c9a96e" opacity="0.5"/>
+        <path d="M55 90 C50 50 54 8 62 5" stroke-width="0.5" stroke="#c9a96e" opacity="0.5"/>
+        <path d="M55 90 C60 52 68 12 74 10" stroke-width="0.5" stroke="#c9a96e" opacity="0.5"/>
+        <path d="M20 4 C34-2 58 0 74 10" stroke-width="0.6" stroke="#c9a96e" opacity="0.4"/>
+        <path d="M24 14 C36 8 58 10 72 20" stroke-width="0.6" stroke="#c9a96e" opacity="0.3"/>
+        <!-- Right arm behind holding fan -->
+        <path d="M80 70 C88 62 92 52 86 44 C82 38 76 40 74 46" stroke-width="1.1"/>
+        <!-- Hair: sleek updo with tendril -->
+        <path d="M40 26 C34 18 36 10 44 8 C52 6 62 8 66 16 C70 24 66 32 58 34" stroke-width="1.4" fill="rgba(212,132,154,0.16)"/>
+        <path d="M42 8 C40 2 44-1 48 3" stroke-width="0.9"/>
+        <path d="M64 16 C70 12 72 18 68 22" stroke-width="0.9"/>
+        <!-- Hair ornament — feather -->
+        <path d="M50 7 C46 0 50-6 56-4 C60-2 58 6 50 7Z" stroke-width="0.9" fill="rgba(242,196,206,0.22)" stroke="#c9a96e"/>
+        <path d="M52 3 C50-2 52-5" stroke-width="0.5" stroke="#c9a96e"/>
+        <path d="M54 2 C54-2 56-4" stroke-width="0.5" stroke="#c9a96e"/>
+        <!-- Tendril down left -->
+        <path d="M40 26 C36 32 36 40 38 46" stroke-width="0.9"/>
+        <!-- Head — slightly tilted -->
+        <ellipse cx="52" cy="38" rx="13" ry="15" stroke-width="1.4" fill="rgba(253,248,245,0.92)" transform="rotate(-4 52 38)"/>
+        <!-- Eyes — heavy lashes, almond shape -->
+        <path d="M44 34 C46 31 50 32 49 35" stroke-width="1.1"/>
+        <path d="M55 34 C57 31 61 32 60 35" stroke-width="1.1"/>
+        <circle cx="46" cy="34" r="1.5" fill="#5a3a4a" stroke="none"/>
+        <circle cx="57" cy="34" r="1.5" fill="#5a3a4a" stroke="none"/>
+        <circle cx="45" cy="33" r="0.6" fill="white" stroke="none"/>
+        <circle cx="56" cy="33" r="0.6" fill="white" stroke="none"/>
+        <!-- Lashes -->
+        <line x1="43" y1="33" x2="40" y2="30" stroke-width="0.6"/>
+        <line x1="46" y1="32" x2="44" y2="29" stroke-width="0.6"/>
+        <line x1="56" y1="32" x2="54" y2="29" stroke-width="0.6"/>
+        <line x1="59" y1="33" x2="62" y2="30" stroke-width="0.6"/>
+        <!-- Nose -->
+        <path d="M50 40 C51 42 52 42 53 40" stroke-width="0.55"/>
+        <!-- Lips — pillowy -->
+        <path d="M46 47 C48 45 56 45 58 47" stroke-width="0.7"/>
+        <path d="M46 47 C48 50 56 50 58 47" stroke-width="1.1" fill="rgba(212,132,154,0.3)"/>
+        <!-- Blush -->
+        <circle cx="42" cy="42" r="5" fill="rgba(242,196,206,0.27)" stroke="none"/>
+        <circle cx="62" cy="42" r="5" fill="rgba(242,196,206,0.27)" stroke="none"/>
+        <!-- Neck, long and elegant -->
+        <path d="M48 52 L47 62 M56 52 L57 62" stroke-width="1"/>
+        <!-- Pearl multi-strand necklace -->
+        <circle cx="46" cy="60" r="1.2" fill="rgba(201,169,110,0.55)" stroke="#c9a96e" stroke-width="0.4"/>
+        <circle cx="49" cy="62" r="1.2" fill="rgba(201,169,110,0.55)" stroke="#c9a96e" stroke-width="0.4"/>
+        <circle cx="52" cy="63" r="1.2" fill="rgba(201,169,110,0.55)" stroke="#c9a96e" stroke-width="0.4"/>
+        <circle cx="55" cy="62" r="1.2" fill="rgba(201,169,110,0.55)" stroke="#c9a96e" stroke-width="0.4"/>
+        <circle cx="58" cy="60" r="1.2" fill="rgba(201,169,110,0.55)" stroke="#c9a96e" stroke-width="0.4"/>
+        <!-- Off-shoulder neckline -->
+        <path d="M16 68 C28 60 44 64 48 68 C50 70 54 70 56 68 C60 64 76 60 94 68" stroke-width="1.5"/>
+        <!-- Corset bodice — arch pose -->
+        <path d="M18 68 C14 80 14 92 16 104 C30 110 74 110 94 104 C96 92 96 80 92 68" stroke-width="1.4" fill="rgba(242,196,206,0.12)"/>
+        <!-- Boning -->
+        <line x1="52" y1="69" x2="52" y2="110" stroke-width="0.4" stroke-dasharray="2.5 2.5" stroke="#c9a96e" opacity="0.45"/>
+        <line x1="43" y1="70" x2="42" y2="109" stroke-width="0.35" stroke-dasharray="2 3" opacity="0.3"/>
+        <line x1="61" y1="70" x2="62" y2="109" stroke-width="0.35" stroke-dasharray="2 3" opacity="0.3"/>
+        <!-- Lacing -->
+        <path d="M49 76 L50 80 L54 80 L55 76" stroke="#c9a96e" stroke-width="0.8"/>
+        <path d="M49 84 L50 88 L54 88 L55 84" stroke="#c9a96e" stroke-width="0.8"/>
+        <path d="M49 92 L50 96 L54 96 L55 92" stroke="#c9a96e" stroke-width="0.8"/>
+        <!-- Shoulder ruffle -->
+        <path d="M18 68 C10 60 12 52 20 54 C28 56 24 66 18 68Z" stroke-width="1" fill="rgba(242,196,206,0.22)"/>
+        <!-- Left arm graceful — bent at elbow, hand at waist -->
+        <path d="M18 70 C10 78 8 90 10 102" stroke-width="1.2"/>
+        <path d="M10 102 C10 110 14 116 18 112 C20 108 18 100 16 94" stroke-width="1.1"/>
+        <!-- Big ball gown skirt — huge! -->
+        <path d="M16 104 C-2 130-4 170-2 196 C14 200 32 202 52 202 C72 202 92 200 106 196 C108 170 106 130 94 104" stroke-width="1.4" fill="rgba(242,196,206,0.1)"/>
+        <!-- Skirt ruffle layers -->
+        <path d="M0 136 C16 144 34 146 52 146 C70 146 88 144 104 136" stroke-width="0.85"/>
+        <path d="M-2 160 C14 169 34 172 52 172 C70 172 90 169 106 160" stroke-width="0.85"/>
+        <path d="M-2 186 C14 195 34 197 52 197 C70 197 90 195 106 186" stroke-width="0.55"/>
+        <!-- Skirt inner folds -->
+        <path d="M16 104 C12 128 8 158 6 192" stroke-width="0.4" opacity="0.3"/>
+        <path d="M52 106 C52 130 52 165 50 198" stroke-width="0.35" opacity="0.25"/>
+        <path d="M94 104 C98 128 102 158 104 192" stroke-width="0.4" opacity="0.3"/>
+        <!-- Small floral at waist -->
+        <circle cx="52" cy="106" r="3.5" stroke-width="0.7" fill="rgba(242,196,206,0.35)"/>
+        <circle cx="52" cy="106" r="1.4" stroke="#c9a96e" stroke-width="0.5" fill="rgba(201,169,110,0.3)"/>
+        <path d="M48 106 C45 102 41 104 44 108 C47 112 50 108 48 106Z" stroke-width="0.6" fill="rgba(242,196,206,0.3)"/>
+        <path d="M56 106 C59 102 63 104 60 108 C57 112 54 108 56 106Z" stroke-width="0.6" fill="rgba(242,196,206,0.3)"/>
+        <!-- Star + heart floaters -->
+        <path d="M98 44 C97 42 95 42 95 44 C95 46 97 48 98 48 C99 48 101 46 101 44 C101 42 99 42 98 44Z" stroke-width="0.7" fill="rgba(242,196,206,0.42)"/>
+        <path d="M6 118 L7 115 L8 118 L11 119 L8 120 L7 123 L6 120 L3 119Z" stroke-width="0.6" fill="rgba(201,169,110,0.22)"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- GIRL 4: Lounging/leaning, one leg kicked, corset+skirt, wine glass -->
+    <div class="girl-figure reveal" style="transition-delay:0.4s;">
+      <svg width="170" height="340" viewBox="0 0 100 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#d4849a" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <!-- Star sparkle -->
+        <path d="M88 18 L89 14 L90 18 L94 19 L90 20 L89 24 L88 20 L84 19Z" stroke-width="0.65" fill="rgba(201,169,110,0.22)"/>
+        <!-- Hair — loose waves down one side -->
+        <path d="M32 20 C26 12 28 4 36 2 C44 0 54 2 56 10 C58 18 54 26 46 28" stroke-width="1.4" fill="rgba(212,132,154,0.16)"/>
+        <!-- Wave hair details -->
+        <path d="M32 20 C26 26 24 36 26 46" stroke-width="1.1"/>
+        <path d="M26 46 C24 54 26 62 28 68" stroke-width="1"/>
+        <path d="M26 46 C22 52 20 60 22 68" stroke-width="0.7" opacity="0.5"/>
+        <!-- Hair ornament bow -->
+        <path d="M50 4 C46 0 42 2 45 6 C48 10 52 7 50 4Z M58 4 C62 0 66 2 63 6 C60 10 56 7 58 4Z" stroke-width="0.9" fill="rgba(242,196,206,0.4)" stroke="#d4849a"/>
+        <ellipse cx="54" cy="4" rx="3" ry="2" stroke-width="0.8" fill="rgba(242,196,206,0.55)"/>
+        <!-- Head — tilted/coy -->
+        <ellipse cx="44" cy="30" rx="13" ry="15" stroke-width="1.4" fill="rgba(253,248,245,0.93)" transform="rotate(8 44 30)"/>
+        <!-- Eyes — half-lidded, sultry -->
+        <path d="M36 27 C38 24 42 25 41 28" stroke-width="1.1"/>
+        <path d="M36 28 C37 26 40 26 41 28" stroke-width="1.3"/>
+        <path d="M47 27 C49 24 53 25 52 28" stroke-width="1.1"/>
+        <path d="M47 28 C48 26 51 26 52 28" stroke-width="1.3"/>
+        <circle cx="38" cy="27" r="1.5" fill="#5a3a4a" stroke="none"/>
+        <circle cx="49" cy="27" r="1.5" fill="#5a3a4a" stroke="none"/>
+        <!-- Lashes — lower lid too (sultry) -->
+        <line x1="35" y1="26" x2="32" y2="23" stroke-width="0.6"/>
+        <line x1="38" y1="25" x2="36" y2="22" stroke-width="0.6"/>
+        <line x1="47" y1="25" x2="46" y2="22" stroke-width="0.6"/>
+        <line x1="51" y1="26" x2="53" y2="23" stroke-width="0.6"/>
+        <!-- Lower lashes subtle -->
+        <line x1="36" y1="29" x2="34" y2="31" stroke-width="0.4" opacity="0.5"/>
+        <line x1="51" y1="29" x2="53" y2="31" stroke-width="0.4" opacity="0.5"/>
+        <!-- Nose -->
+        <path d="M42 35 C43 37 44 37 45 35" stroke-width="0.55"/>
+        <!-- Lips — pout -->
+        <path d="M38 42 C40 40 48 40 50 42" stroke-width="0.7"/>
+        <path d="M38 42 C40 46 48 46 50 42" stroke-width="1.1" fill="rgba(212,132,154,0.3)"/>
+        <!-- Blush -->
+        <circle cx="34" cy="38" r="5" fill="rgba(242,196,206,0.28)" stroke="none"/>
+        <circle cx="54" cy="36" r="5" fill="rgba(242,196,206,0.28)" stroke="none"/>
+        <!-- Neck -->
+        <path d="M40 44 L39 56 M48 44 L49 56" stroke-width="1"/>
+        <!-- Choker + pearls -->
+        <path d="M36 52 C40 54 48 54 52 52" stroke-width="0.8" stroke="#c9a96e"/>
+        <circle cx="38" cy="53" r="1.1" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.4"/>
+        <circle cx="41" cy="54" r="1.1" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.4"/>
+        <circle cx="44" cy="54" r="1.1" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.4"/>
+        <circle cx="47" cy="54" r="1.1" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.4"/>
+        <circle cx="50" cy="53" r="1.1" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.4"/>
+        <!-- Off-shoulder neckline — one shoulder bared more -->
+        <path d="M4 62 C18 54 34 58 38 62 C40 64 48 64 50 62 C58 56 76 54 94 62" stroke-width="1.5"/>
+        <!-- Corset bodice -->
+        <path d="M6 62 C2 74 2 86 4 96 C18 104 80 104 96 96 C98 86 98 74 94 62" stroke-width="1.4" fill="rgba(242,196,206,0.12)"/>
+        <!-- Boning -->
+        <line x1="50" y1="63" x2="50" y2="104" stroke-width="0.4" stroke-dasharray="2.5 2.5" stroke="#c9a96e" opacity="0.45"/>
+        <line x1="40" y1="64" x2="39" y2="103" stroke-width="0.35" stroke-dasharray="2 3" opacity="0.3"/>
+        <line x1="60" y1="64" x2="61" y2="103" stroke-width="0.35" stroke-dasharray="2 3" opacity="0.3"/>
+        <!-- Corset lacing -->
+        <path d="M47 70 L48 74 L52 74 L53 70" stroke="#c9a96e" stroke-width="0.8"/>
+        <path d="M47 78 L48 82 L52 82 L53 78" stroke="#c9a96e" stroke-width="0.8"/>
+        <path d="M47 86 L48 90 L52 90 L53 86" stroke="#c9a96e" stroke-width="0.8"/>
+        <!-- Left arm — extended holding wine glass (stem) -->
+        <path d="M6 66 C-4 76-8 90-6 104" stroke-width="1.2"/>
+        <path d="M-6 104 C-6 114-4 120-2 118 C0 116-2 108 0 98" stroke-width="1.1"/>
+        <!-- Wine glass -->
+        <path d="M-14 86 C-16 78-4 74 0 80 C4 86-2 94-14 86Z" stroke-width="1.1" fill="rgba(212,132,154,0.15)"/>
+        <line x1="-7" y1="94" x2="-7" y2="104" stroke-width="0.9"/>
+        <path d="M-12 104 L-2 104" stroke-width="0.9"/>
+        <!-- Right arm — up, waving/raised playfully -->
+        <path d="M94 66 C102 76 106 86 104 98" stroke-width="1.2"/>
+        <path d="M104 98 C104 108 100 116 96 114" stroke-width="1.1"/>
+        <!-- Skirt with puffy front, showing one leg kick -->
+        <path d="M4 96 C-6 116-8 150-4 184 C12 190 32 192 50 192 C68 192 88 190 100 184 C104 150 102 116 96 96" stroke-width="1.4" fill="rgba(242,196,206,0.1)"/>
+        <!-- Skirt ruffles -->
+        <path d="M-4 128 C12 136 30 138 50 138 C70 138 88 136 102 128" stroke-width="0.85"/>
+        <path d="M-5 156 C12 165 30 168 50 168 C70 168 88 165 103 156" stroke-width="0.85"/>
+        <path d="M-4 181 C12 189 32 192 50 190 C68 192 88 189 101 181" stroke-width="0.55"/>
+        <!-- LEG kicking out from skirt slit — the sexy part! -->
+        <path d="M4 120 C-4 132-8 148-6 162" stroke-width="1.3"/>
+        <path d="M-6 162 C-6 172-4 182 0 186 C4 190 8 188 8 182 C8 174 4 166 0 158" stroke-width="1.2"/>
+        <!-- Heel on kick leg -->
+        <path d="M-6 180 C-8 186-8 192-4 192 C0 192 2 188 0 182" stroke-width="1" fill="rgba(242,196,206,0.38)"/>
+        <line x1="-7" y1="191" x2="-11" y2="198" stroke-width="1.1"/>
+        <!-- Thigh highlight (graceful curve) -->
+        <path d="M-4 140 C-2 136 2 138 2 142" stroke-width="0.5" opacity="0.35"/>
+        <!-- Small bow waist detail -->
+        <path d="M46 100 C42 96 37 98 41 102 C45 106 48 102 46 100Z M54 100 C58 96 63 98 59 102 C55 106 52 102 54 100Z" stroke-width="0.9" fill="rgba(242,196,206,0.48)"/>
+        <ellipse cx="50" cy="100" rx="3.5" ry="2.5" stroke-width="0.8" fill="rgba(242,196,206,0.58)"/>
+        <!-- Hearts floating -->
+        <path d="M96 48 C95 46 93 46 93 48 C93 50 95 52 96 52 C97 52 99 50 99 48 C99 46 97 46 96 48Z" stroke-width="0.7" fill="rgba(242,196,206,0.44)"/>
+        </g>
+      </svg>
+    </div>
+
+  </div>
+  <p class="girls-caption reveal">Твои феи-крёстные уже заряжены шампанским 🥂</p>
+</section>
+
+<!-- ===================== SURPRISE ===================== -->
+        <!-- Hair volume updo with feather -->
+        <path d="M50 45 Q42 28 50 16 Q58 6 72 8 Q86 10 88 24 Q92 36 84 46" stroke="#d4849a" stroke-width="1.3" fill="rgba(242,196,206,0.3)" stroke-linejoin="round"/>
+        <!-- Feather in hair -->
+        <path d="M76 8 Q82 0 84 -8 Q78 -4 74 2 Q80 -2 80 4 Q76 0 76 8Z" stroke="#c9a96e" stroke-width="0.8" fill="rgba(201,169,110,0.2)" stroke-linejoin="round"/>
+        <path d="M78 2 Q74 -2 75 -6" stroke="#c9a96e" stroke-width="0.5" fill="none"/>
+        <path d="M80 4 Q77 0 79 -3" stroke="#c9a96e" stroke-width="0.5" fill="none"/>
+        <!-- Hair curls -->
+        <path d="M50 45 Q45 38 47 30" stroke="#d4849a" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+        <path d="M84 46 Q90 38 87 28" stroke="#d4849a" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+        <path d="M62 7 Q64 1 68 7" stroke="#d4849a" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+        <!-- Hair rose pin -->
+        <path d="M56 14 Q53 10 50 14 Q53 18 56 14Z" stroke="#d4849a" stroke-width="0.8" fill="rgba(242,196,206,0.5)"/>
+        <path d="M58 16 Q55 12 52 16 Q55 20 58 16Z" stroke="#d4849a" stroke-width="0.6" fill="rgba(242,196,206,0.35)"/>
+        <!-- Head (3/4 turned) -->
+        <ellipse cx="68" cy="46" rx="18" ry="22" stroke="#d4849a" stroke-width="1.3" fill="rgba(253,246,240,0.9)"/>
+        <!-- Face: eyes, lashes, lips, blush -->
+        <path d="M58 42 Q60 39 63 42" stroke="#5a3a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+        <path d="M72 42 Q74 39 77 42" stroke="#5a3a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+        <circle cx="60" cy="41" r="1.5" fill="#3a2a3a" opacity="0.75"/>
+        <circle cx="74" cy="41" r="1.5" fill="#3a2a3a" opacity="0.75"/>
+        <!-- Lashes -->
+        <line x1="57" y1="40" x2="55" y2="37" stroke="#5a3a4a" stroke-width="0.5"/>
+        <line x1="60" y1="39" x2="59" y2="36" stroke="#5a3a4a" stroke-width="0.5"/>
+        <line x1="71" y1="39" x2="70" y2="36" stroke="#5a3a4a" stroke-width="0.5"/>
+        <line x1="75" y1="40" x2="77" y2="37" stroke="#5a3a4a" stroke-width="0.5"/>
+        <!-- Nose -->
+        <path d="M67 46 Q66 49 68 50 Q70 49 69 46" stroke="#d4849a" stroke-width="0.5" fill="none"/>
+        <!-- Lips -->
+        <path d="M63 53 Q68 57 73 53" stroke="#d4849a" stroke-width="0.9" fill="rgba(212,132,154,0.3)" stroke-linecap="round"/>
+        <path d="M63 53 Q68 51 73 53" stroke="#d4849a" stroke-width="0.6" fill="none"/>
+        <!-- Blush circles -->
+        <circle cx="58" cy="50" r="5" fill="#f2c4ce" opacity="0.25"/>
+        <circle cx="78" cy="50" r="5" fill="#f2c4ce" opacity="0.25"/>
+        <!-- Neck -->
+        <rect x="62" y="67" width="12" height="18" rx="4" stroke="#d4849a" stroke-width="0.8" fill="rgba(253,246,240,0.7)"/>
+        <!-- Pearl necklace -->
+        <path d="M52 78 Q68 84 84 78" stroke="none" fill="none"/>
+        <circle cx="55" cy="80" r="2" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.5"/>
+        <circle cx="60" cy="82" r="2" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.5"/>
+        <circle cx="65" cy="83" r="2" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.5"/>
+        <circle cx="70" cy="83" r="2" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.5"/>
+        <circle cx="75" cy="82" r="2" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.5"/>
+        <circle cx="80" cy="80" r="2" fill="rgba(201,169,110,0.6)" stroke="#c9a96e" stroke-width="0.5"/>
+        <!-- Off-shoulder sweetheart neckline -->
+        <path d="M32 82 Q44 74 58 78 Q62 80 68 78 Q82 74 96 82" stroke="#d4849a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <!-- Corset bodice (fitted) -->
+        <path d="M34 82 Q28 100 30 122 Q46 130 68 130 Q90 130 106 122 Q108 100 102 82" stroke="#d4849a" stroke-width="1.3" fill="rgba(242,196,206,0.18)" stroke-linejoin="round"/>
+        <!-- Corset seam lines & boning -->
+        <line x1="68" y1="79" x2="68" y2="130" stroke="#d4849a" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.45"/>
+        <line x1="54" y1="81" x2="52" y2="129" stroke="#d4849a" stroke-width="0.4" stroke-dasharray="2 4" opacity="0.3"/>
+        <line x1="82" y1="81" x2="84" y2="129" stroke="#d4849a" stroke-width="0.4" stroke-dasharray="2 4" opacity="0.3"/>
+        <line x1="44" y1="86" x2="42" y2="124" stroke="#d4849a" stroke-width="0.3" stroke-dasharray="2 5" opacity="0.2"/>
+        <line x1="92" y1="86" x2="94" y2="124" stroke="#d4849a" stroke-width="0.3" stroke-dasharray="2 5" opacity="0.2"/>
+        <!-- Corset lacing front -->
+        <path d="M64 88 L65 93 L71 93 L72 88" stroke="#c9a96e" stroke-width="0.7" fill="none"/>
+        <path d="M64 96 L65 101 L71 101 L72 96" stroke="#c9a96e" stroke-width="0.7" fill="none"/>
+        <path d="M64 104 L65 109 L71 109 L72 104" stroke="#c9a96e" stroke-width="0.7" fill="none"/>
+        <!-- Waist bow -->
+        <path d="M60 126 Q56 121 52 124 Q56 128 60 126Z M76 126 Q80 121 84 124 Q80 128 76 126Z" stroke="#d4849a" stroke-width="0.9" fill="rgba(242,196,206,0.5)"/>
+        <ellipse cx="68" cy="126" rx="4" ry="3" stroke="#d4849a" stroke-width="0.7" fill="rgba(242,196,206,0.6)"/>
+        <!-- Full tutu/ball skirt -->
+        <path d="M30 122 Q14 148 10 190 Q36 186 68 188 Q100 186 126 190 Q122 148 106 122" stroke="#d4849a" stroke-width="1.3" fill="rgba(242,196,206,0.12)" stroke-linejoin="round"/>
+        <!-- Skirt ruffle layers -->
+        <path d="M14 148 Q40 154 68 152 Q96 154 122 148" stroke="#d4849a" stroke-width="0.7" fill="none"/>
+        <path d="M10 168 Q38 175 68 173 Q98 175 126 168" stroke="#d4849a" stroke-width="0.7" fill="none"/>
+        <path d="M10 186 Q38 192 68 190 Q98 192 126 186" stroke="#d4849a" stroke-width="0.5" fill="none"/>
+        <!-- Skirt decorative dots -->
+        <circle cx="40" cy="158" r="1.5" fill="#d4849a" opacity="0.3"/>
+        <circle cx="68" cy="162" r="1.5" fill="#d4849a" opacity="0.3"/>
+        <circle cx="96" cy="158" r="1.5" fill="#d4849a" opacity="0.3"/>
+        <!-- Left arm down with glove, holding skirt -->
+        <path d="M32 86 Q22 100 20 120 Q22 124 26 122 Q28 102 38 90" stroke="#d4849a" stroke-width="1.1" fill="rgba(253,246,240,0.6)" stroke-linecap="round"/>
+        <!-- Glove bow -->
+        <path d="M20 118 Q18 115 16 118 Q18 121 20 118Z M24 118 Q26 115 28 118 Q26 121 24 118Z" stroke="#c9a96e" stroke-width="0.6" fill="rgba(201,169,110,0.2)"/>
+        <!-- Right arm up holding champagne -->
+        <path d="M104 86 Q112 96 114 112" stroke="#d4849a" stroke-width="1.1" fill="rgba(253,246,240,0.6)" stroke-linecap="round"/>
+        <!-- Champagne coupe glass -->
+        <path d="M106 98 Q102 86 116 82 Q130 86 126 98 Q116 102 106 98Z" stroke="#d4849a" stroke-width="1" fill="rgba(253,246,240,0.4)"/>
+        <line x1="116" y1="102" x2="116" y2="116" stroke="#d4849a" stroke-width="0.9"/>
+        <line x1="110" y1="116" x2="122" y2="116" stroke="#d4849a" stroke-width="0.9"/>
+        <!-- Champagne bubbles -->
+        <circle cx="112" cy="96" r="1" fill="#c9a96e" opacity="0.5"/>
+        <circle cx="116" cy="91" r="0.8" fill="#c9a96e" opacity="0.5"/>
+        <circle cx="119" cy="94" r="1.2" fill="#c9a96e" opacity="0.4"/>
+        <!-- Heels peeking under skirt -->
+        <path d="M44 188 Q40 196 38 204 Q42 206 46 204 Q48 196 52 188" stroke="#d4849a" stroke-width="0.9" fill="rgba(242,196,206,0.3)" stroke-linecap="round"/>
+        <path d="M90 188 Q94 196 96 204 Q92 206 88 204 Q86 196 84 188" stroke="#d4849a" stroke-width="0.9" fill="rgba(242,196,206,0.3)" stroke-linecap="round"/>
+        <line x1="39" y1="202" x2="39" y2="210" stroke="#d4849a" stroke-width="0.9"/>
+        <line x1="95" y1="202" x2="95" y2="210" stroke="#d4849a" stroke-width="0.9"/>
+        <!-- Floating hearts -->
+        <path d="M128 72 Q126 69 123 72 Q126 76 128 72Z" stroke="#d4849a" stroke-width="0.7" fill="rgba(242,196,206,0.4)"/>
+        <path d="M18 100 Q16 97 13 100 Q16 104 18 100Z" stroke="#c9a96e" stroke-width="0.7" fill="rgba(201,169,110,0.3)"/>
+      </svg>
+    </div>
+
+    <!-- GIRL 2: Center girl, sitting on giant champagne glass, hair down with bow -->
+    <div class="girl-figure reveal reveal-delay-2" style="margin: 0 -10px; z-index:2;">
+      <svg width="220" height="340" viewBox="0 0 170 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Sparkles -->
+        <path d="M20 30 L22 24 L24 30 L30 32 L24 34 L22 40 L20 34 L14 32Z" stroke="#c9a96e" stroke-width="0.7" fill="rgba(201,169,110,0.2)"/>
+        <path d="M148 50 L149 46 L150 50 L154 51 L150 52 L149 56 L148 52 L144 51Z" stroke="#d4849a" stroke-width="0.6" fill="rgba(242,196,206,0.3)"/>
+        <!-- Big hair bow on top -->
+        <path d="M75 14 Q60 4 50 10 Q48 20 55 24 Q65 20 75 14Z" stroke="#d4849a" stroke-width="1.2" fill="rgba(242,196,206,0.4)" stroke-linejoin="round"/>
+        <path d="M75 14 Q90 4 100 10 Q102 20 95 24 Q85 20 75 14Z" stroke="#d4849a" stroke-width="1.2" fill="rgba(242,196,206,0.4)" stroke-linejoin="round"/>
+        <ellipse cx="75" cy="14" rx="6" ry="5" stroke="#d4849a" stroke-width="1" fill="rgba(242,196,206,0.6)"/>
+        <!-- Ribbon tails from bow -->
+        <path d="M72 17 Q62 28 58 38" stroke="#d4849a" stroke-width="0.9" stroke-linecap="round" fill="none"/>
+        <path d="M78 17 Q88 28 92 38" stroke="#d4849a" stroke-width="0.9" stroke-linecap="round" fill="none"/>
+        <!-- Hair: wavy down style -->
+        <path d="M50 46 Q38 60 38 80 Q40 100 44 108" stroke="#d4849a" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        <path d="M100 46 Q112 60 112 80 Q110 100 106 108" stroke="#d4849a" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        <path d="M50 46 Q44 36 50 26 Q60 18 75 18 Q90 18 100 26 Q106 36 100 46" stroke="#d4849a" stroke-width="1.1" fill="rgba(242,196,206,0.2)" stroke-linejoin="round"/>
+        <!-- Hair waves -->
+        <path d="M40 72 Q38 80 42 86" stroke="#d4849a" stroke-width="0.7" fill="none"/>
+        <path d="M110 72 Q112 80 108 86" stroke="#d4849a" stroke-width="0.7" fill="none"/>
+        <!-- Head -->
+        <ellipse cx="75" cy="50" rx="22" ry="25" stroke="#d4849a" stroke-width="1.3" fill="rgba(253,246,240,0.95)"/>
+        <!-- Face - looking slightly up, happy -->
+        <path d="M63 46 Q66 43 69 46" stroke="#5a3a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+        <path d="M81 46 Q84 43 87 46" stroke="#5a3a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+        <circle cx="65" cy="45" r="1.8" fill="#3a2a3a" opacity="0.7"/>
+        <circle cx="85" cy="45" r="1.8" fill="#3a2a3a" opacity="0.7"/>
+        <!-- Sparkle in eye -->
+        <circle cx="64" cy="44" r="0.7" fill="white"/>
+        <circle cx="84" cy="44" r="0.7" fill="white"/>
+        <!-- Eyelashes -->
+        <line x1="62" y1="44" x2="59" y2="41" stroke="#5a3a4a" stroke-width="0.5"/>
+        <line x1="65" y1="43" x2="63" y2="40" stroke="#5a3a4a" stroke-width="0.5"/>
+        <line x1="68" y1="43" x2="68" y2="40" stroke="#5a3a4a" stroke-width="0.5"/>
+        <line x1="82" y1="43" x2="81" y2="40" stroke="#5a3a4a" stroke-width="0.5"/>
+        <line x1="85" y1="43" x2="86" y2="40" stroke="#5a3a4a" stroke-width="0.5"/>
+        <line x1="88" y1="44" x2="91" y2="41" stroke="#5a3a4a" stroke-width="0.5"/>
+        <!-- Nose small -->
+        <path d="M73 54 Q74 57 75 57 Q76 57 77 54" stroke="#d4849a" stroke-width="0.5" fill="none"/>
+        <!-- Big smile / lips -->
+        <path d="M66 64 Q75 70 84 64" stroke="#d4849a" stroke-width="1" fill="rgba(212,132,154,0.3)" stroke-linecap="round"/>
+        <path d="M66 64 Q75 61 84 64" stroke="#d4849a" stroke-width="0.6" fill="none"/>
+        <!-- Blush -->
+        <circle cx="62" cy="60" r="7" fill="#f2c4ce" opacity="0.22"/>
+        <circle cx="88" cy="60" r="7" fill="#f2c4ce" opacity="0.22"/>
+        <!-- Neck -->
+        <rect x="69" y="74" width="12" height="16" rx="4" stroke="#d4849a" stroke-width="0.8" fill="rgba(253,246,240,0.8)"/>
+        <!-- Pearl necklace strand -->
+        <path d="M54 90 Q75 98 96 90" stroke="none" fill="none"/>
+        <circle cx="57" cy="93" r="2.2" fill="rgba(201,169,110,0.55)" stroke="#c9a96e" stroke-width="0.5"/>
+        <circle cx="63" cy="96" r="2.2" fill="rgba(201,169,110,0.55)" stroke="#c9a96e" stroke-width="0.5"/>
+        <circle cx="69" cy="97" r="2.2" fill="rgba(201,169,110,0.55)" stroke="#c9a96e" stroke-width="0.5"/>
+        <circle cx="75" cy="98" r="2.2" fill="rgba(201,169,110,0.55)" stroke="#c9a96e" stroke-width="0.5"/>
+        <circle cx="81" cy="97" r="2.2" fill="rgba(201,169,110,0.55)" stroke="#c9a96e" stroke-width="0.5"/>
+        <circle cx="87" cy="96" r="2.2" fill="rgba(201,169,110,0.55)" stroke="#c9a96e" stroke-width="0.5"/>
+        <circle cx="93" cy="93" r="2.2" fill="rgba(201,169,110,0.55)" stroke="#c9a96e" stroke-width="0.5"/>
+        <!-- Sweetheart off-shoulder neckline -->
+        <path d="M36 96 Q50 86 66 92 Q70 94 75 92 Q80 94 84 92 Q100 86 114 96" stroke="#d4849a" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        <!-- Corset bodice with ruffle shoulder detail -->
+        <path d="M38 96 Q30 118 32 140 Q50 150 75 150 Q100 150 118 140 Q120 118 112 96" stroke="#d4849a" stroke-width="1.4" fill="rgba(242,196,206,0.15)" stroke-linejoin="round"/>
+        <!-- Shoulder ruffle puffs -->
+        <path d="M36 96 Q28 88 36 82 Q44 88 36 96Z" stroke="#d4849a" stroke-width="0.9" fill="rgba(242,196,206,0.25)"/>
+        <path d="M114 96 Q122 88 114 82 Q106 88 114 96Z" stroke="#d4849a" stroke-width="0.9" fill="rgba(242,196,206,0.25)"/>
+        <!-- Corset boning -->
+        <line x1="75" y1="93" x2="75" y2="150" stroke="#d4849a" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.4"/>
+        <line x1="60" y1="96" x2="58" y2="148" stroke="#d4849a" stroke-width="0.4" stroke-dasharray="2 4" opacity="0.28"/>
+        <line x1="90" y1="96" x2="92" y2="148" stroke="#d4849a" stroke-width="0.4" stroke-dasharray="2 4" opacity="0.28"/>
+        <line x1="48" y1="102" x2="46" y2="142" stroke="#d4849a" stroke-width="0.3" stroke-dasharray="2 5" opacity="0.18"/>
+        <line x1="102" y1="102" x2="104" y2="142" stroke="#d4849a" stroke-width="0.3" stroke-dasharray="2 5" opacity="0.18"/>
+        <!-- Corset ribbon lacing -->
+        <path d="M71 102 L72 108 L78 108 L79 102" stroke="#c9a96e" stroke-width="0.8" fill="none"/>
+        <path d="M71 112 L72 118 L78 118 L79 112" stroke="#c9a96e" stroke-width="0.8" fill="none"/>
+        <path d="M71 122 L72 128 L78 128 L79 122" stroke="#c9a96e" stroke-width="0.8" fill="none"/>
+        <!-- Waist bow large -->
+        <path d="M63 146 Q56 139 50 143 Q56 150 63 146Z M87 146 Q94 139 100 143 Q94 150 87 146Z" stroke="#d4849a" stroke-width="1" fill="rgba(242,196,206,0.55)"/>
+        <ellipse cx="75" cy="146" rx="6" ry="4" stroke="#d4849a" stroke-width="0.9" fill="rgba(242,196,206,0.65)"/>
+        <!-- Arms out to sides, both up a bit -->
+        <path d="M32 100 Q18 110 12 124" stroke="#d4849a" stroke-width="1.2" fill="rgba(253,246,240,0.5)" stroke-linecap="round"/>
+        <path d="M118 100 Q132 110 138 124" stroke="#d4849a" stroke-width="1.2" fill="rgba(253,246,240,0.5)" stroke-linecap="round"/>
+        <!-- Long gloves -->
+        <path d="M12 124 Q10 134 12 142 Q16 144 18 140 Q16 132 18 122" stroke="#d4849a" stroke-width="1" fill="rgba(242,196,206,0.25)" stroke-linecap="round"/>
+        <path d="M138 124 Q140 134 138 142 Q134 144 132 140 Q134 132 132 122" stroke="#d4849a" stroke-width="1" fill="rgba(242,196,206,0.25)" stroke-linecap="round"/>
+        <!-- Glove bows -->
+        <path d="M10 138 Q8 135 6 138 Q8 141 10 138Z M14 138 Q16 135 18 138 Q16 141 14 138Z" stroke="#c9a96e" stroke-width="0.6" fill="rgba(201,169,110,0.25)"/>
+        <path d="M132 138 Q130 135 128 138 Q130 141 132 138Z M136 138 Q138 135 140 138 Q138 141 136 138Z" stroke="#c9a96e" stroke-width="0.6" fill="rgba(201,169,110,0.25)"/>
+        <!-- GIANT champagne coupe she sits on -->
+        <path d="M20 196 Q30 158 75 156 Q120 158 130 196 Q100 208 75 206 Q50 208 20 196Z" stroke="#d4849a" stroke-width="1.3" fill="rgba(242,196,206,0.12)"/>
+        <line x1="75" y1="206" x2="75" y2="240" stroke="#d4849a" stroke-width="1.4"/>
+        <line x1="44" y1="240" x2="106" y2="240" stroke="#d4849a" stroke-width="1.4"/>
+        <!-- Champagne bubbles in glass -->
+        <circle cx="55" cy="185" r="2" fill="#c9a96e" opacity="0.3"/>
+        <circle cx="70" cy="175" r="1.5" fill="#c9a96e" opacity="0.3"/>
+        <circle cx="85" cy="180" r="2.5" fill="#c9a96e" opacity="0.25"/>
+        <circle cx="98" cy="190" r="1.5" fill="#c9a96e" opacity="0.3"/>
+        <circle cx="75" cy="170" r="1" fill="#c9a96e" opacity="0.4"/>
+        <!-- Legs dangling from glass -->
+        <path d="M60 206 Q54 224 50 240 Q56 242 60 240 Q62 224 66 208" stroke="#d4849a" stroke-width="1" fill="rgba(253,246,240,0.6)" stroke-linecap="round"/>
+        <path d="M90 206 Q96 224 100 240 Q94 242 90 240 Q88 224 84 208" stroke="#d4849a" stroke-width="1" fill="rgba(253,246,240,0.6)" stroke-linecap="round"/>
+        <!-- Heels on legs -->
+        <path d="M46 238 Q44 244 44 250 Q48 252 52 250 Q52 244 50 238" stroke="#d4849a" stroke-width="0.9" fill="rgba(242,196,206,0.4)" stroke-linecap="round"/>
+        <line x1="45" y1="249" x2="45" y2="256" stroke="#d4849a" stroke-width="0.9"/>
+        <path d="M98 238 Q100 244 100 250 Q96 252 92 250 Q92 244 94 238" stroke="#d4849a" stroke-width="0.9" fill="rgba(242,196,206,0.4)" stroke-linecap="round"/>
+        <line x1="99" y1="249" x2="99" y2="256" stroke="#d4849a" stroke-width="0.9"/>
+        <!-- Floating stars/sparkles -->
+        <path d="M140 80 L141 76 L142 80 L146 81 L142 82 L141 86 L140 82 L136 81Z" stroke="#d4849a" stroke-width="0.6" fill="rgba(242,196,206,0.3)"/>
+        <path d="M8 165 L9 162 L10 165 L13 166 L10 167 L9 170 L8 167 L5 166Z" stroke="#c9a96e" stroke-width="0.6" fill="rgba(201,169,110,0.2)"/>
+      </svg>
+    </div>
+
+    <!-- GIRL 3: With flowers, slight turn, longer skirt -->
+    <div class="girl-figure reveal reveal-delay-3">
+      <svg width="200" height="320" viewBox="0 0 160 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Flower crown / head wreath -->
+        <path d="M46 38 Q40 24 48 14 Q56 6 70 8 Q84 10 88 22 Q92 34 84 42" stroke="#d4849a" stroke-width="1.1" fill="rgba(242,196,206,0.25)" stroke-linejoin="round"/>
+        <!-- Flower crown blooms -->
+        <circle cx="52" cy="14" r="5" stroke="#d4849a" stroke-width="0.9" fill="rgba(242,196,206,0.3)"/>
+        <circle cx="52" cy="14" r="2" stroke="#c9a96e" stroke-width="0.6" fill="rgba(201,169,110,0.3)"/>
+        <circle cx="65" cy="8" r="4" stroke="#c9a96e" stroke-width="0.9" fill="rgba(201,169,110,0.2)"/>
+        <circle cx="65" cy="8" r="1.5" stroke="#d4849a" stroke-width="0.5" fill="rgba(242,196,206,0.3)"/>
+        <circle cx="78" cy="10" r="5" stroke="#d4849a" stroke-width="0.9" fill="rgba(242,196,206,0.3)"/>
+        <circle cx="78" cy="10" r="2" stroke="#c9a96e" stroke-width="0.6" fill="rgba(201,169,110,0.3)"/>
+        <!-- Crown leaves -->
+        <path d="M46 20 Q40 16 42 12 Q46 14 46 20Z" stroke="#8ab89a" stroke-width="0.7" fill="rgba(138,184,154,0.25)"/>
+        <path d="M84 20 Q90 16 88 12 Q84 14 84 20Z" stroke="#8ab89a" stroke-width="0.7" fill="rgba(138,184,154,0.25)"/>
+        <!-- Hair tendrils down -->
+        <path d="M46 38 Q40 52 42 68" stroke="#d4849a" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <path d="M84 42 Q90 56 88 72" stroke="#d4849a" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <!-- Head (turned slightly left) -->
+        <ellipse cx="66" cy="44" rx="20" ry="24" stroke="#d4849a" stroke-width="1.3" fill="rgba(253,246,240,0.92)"/>
+        <!-- Face - soft look -->
+        <path d="M55 40 Q58 37 61 40" stroke="#5a3a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+        <path d="M71 40 Q74 37 77 40" stroke="#5a3a4a" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+        <circle cx="57" cy="39" r="1.6" fill="#3a2a3a" opacity="0.72"/>
+        <circle cx="73" cy="39" r="1.6" fill="#3a2a3a" opacity="0.72"/>
+        <circle cx="56" cy="38" r="0.7" fill="white"/>
+        <circle cx="72" cy="38" r="0.7" fill="white"/>
+        <!-- Long lashes -->
+        <line x1="54" y1="38" x2="51" y2="35" stroke="#5a3a4a" stroke-width="0.5"/>
+        <line x1="57" y1="37" x2="55" y2="34" stroke="#5a3a4a" stroke-width="0.5"/>
+        <line x1="70" y1="37" x2="69" y2="34" stroke="#5a3a4a" stroke-width="0.5"/>
+        <line x1="74" y1="38" x2="76" y2="35" stroke="#5a3a4a" stroke-width="0.5"/>
+        <!-- Nose -->
+        <path d="M64 48 Q65 51 66 51 Q67 51 68 48" stroke="#d4849a" stroke-width="0.5" fill="none"/>
+        <!-- Gentle closed smile -->
+        <path d="M59 57 Q66 62 73 57" stroke="#d4849a" stroke-width="0.9" fill="rgba(212,132,154,0.25)" stroke-linecap="round"/>
+        <!-- Blush dots -->
+        <circle cx="54" cy="52" r="5.5" fill="#f2c4ce" opacity="0.23"/>
+        <circle cx="78" cy="52" r="5.5" fill="#f2c4ce" opacity="0.23"/>
+        <!-- Neck -->
+        <rect x="60" y="67" width="12" height="16" rx="4" stroke="#d4849a" stroke-width="0.8" fill="rgba(253,246,240,0.75)"/>
+        <!-- Pearl + gold necklace -->
+        <circle cx="52" cy="84" r="2" fill="rgba(201,169,110,0.55)" stroke="#c9a96e" stroke-width="0.5"/>
+        <circle cx="57" cy="87" r="2" fill="rgba(201,169,110,0.55)" stroke="#c9a96e" stroke-width="0.5"/>
+        <circle cx="62" cy="88" r="2" fill="rgba(201,169,110,0.55)" stroke="#c9a96e" stroke-width="0.5"/>
+        <circle cx="67" cy="89" r="2" fill="rgba(201,169,110,0.55)" stroke="#c9a96e" stroke-width="0.5"/>
+        <circle cx="72" cy="88" r="2" fill="rgba(201,169,110,0.55)" stroke="#c9a96e" stroke-width="0.5"/>
+        <circle cx="77" cy="87" r="2" fill="rgba(201,169,110,0.55)" stroke="#c9a96e" stroke-width="0.5"/>
+        <circle cx="82" cy="84" r="2" fill="rgba(201,169,110,0.55)" stroke="#c9a96e" stroke-width="0.5"/>
+        <!-- Off-shoulder neckline -->
+        <path d="M32 84 Q46 76 62 82 Q66 84 67 82 Q82 76 96 84" stroke="#d4849a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <!-- Corset bodice -->
+        <path d="M34 84 Q26 104 28 126 Q44 134 67 134 Q90 134 102 126 Q104 104 96 84" stroke="#d4849a" stroke-width="1.3" fill="rgba(242,196,206,0.16)" stroke-linejoin="round"/>
+        <!-- Boning lines -->
+        <line x1="67" y1="82" x2="67" y2="134" stroke="#d4849a" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.4"/>
+        <line x1="55" y1="84" x2="53" y2="132" stroke="#d4849a" stroke-width="0.4" stroke-dasharray="2 4" opacity="0.28"/>
+        <line x1="79" y1="84" x2="81" y2="132" stroke="#d4849a" stroke-width="0.4" stroke-dasharray="2 4" opacity="0.28"/>
+        <line x1="44" y1="90" x2="42" y2="128" stroke="#d4849a" stroke-width="0.3" stroke-dasharray="2 5" opacity="0.18"/>
+        <!-- Lacing cross -->
+        <path d="M63 92 L64 97 L70 97 L71 92" stroke="#c9a96e" stroke-width="0.7" fill="none"/>
+        <path d="M63 101 L64 106 L70 106 L71 101" stroke="#c9a96e" stroke-width="0.7" fill="none"/>
+        <path d="M63 110 L64 115 L70 115 L71 110" stroke="#c9a96e" stroke-width="0.7" fill="none"/>
+        <!-- Waist floral detail -->
+        <circle cx="67" cy="130" r="4" stroke="#d4849a" stroke-width="0.7" fill="rgba(242,196,206,0.4)"/>
+        <path d="M63 130 Q60 126 57 130 Q60 134 63 130Z" stroke="#d4849a" stroke-width="0.6" fill="rgba(242,196,206,0.35)"/>
+        <path d="M71 130 Q74 126 77 130 Q74 134 71 130Z" stroke="#d4849a" stroke-width="0.6" fill="rgba(242,196,206,0.35)"/>
+        <path d="M67 126 Q63 123 67 120 Q71 123 67 126Z" stroke="#c9a96e" stroke-width="0.6" fill="rgba(201,169,110,0.25)"/>
+        <!-- Long A-line skirt (more modest/longer) -->
+        <path d="M28 126 Q10 160 8 210 Q36 208 67 210 Q98 208 122 210 Q120 160 102 126" stroke="#d4849a" stroke-width="1.3" fill="rgba(242,196,206,0.13)" stroke-linejoin="round"/>
+        <!-- Skirt ruffle layers -->
+        <path d="M11 158 Q38 166 67 164 Q96 166 119 158" stroke="#d4849a" stroke-width="0.7" fill="none"/>
+        <path d="M9 182 Q36 190 67 188 Q98 190 121 182" stroke="#d4849a" stroke-width="0.7" fill="none"/>
+        <path d="M8 208 Q36 216 67 214 Q98 216 122 208" stroke="#d4849a" stroke-width="0.5" fill="none"/>
+        <!-- Arms: left holding flower bouquet, right raised with pearls -->
+        <path d="M30 88 Q18 100 14 118" stroke="#d4849a" stroke-width="1.1" fill="rgba(253,246,240,0.55)" stroke-linecap="round"/>
+        <path d="M96 88 Q108 100 112 116" stroke="#d4849a" stroke-width="1.1" fill="rgba(253,246,240,0.55)" stroke-linecap="round"/>
+        <!-- Glove right (pearl bracelet at wrist) -->
+        <path d="M112 116 Q114 124 112 132" stroke="#d4849a" stroke-width="0.9" fill="rgba(242,196,206,0.2)" stroke-linecap="round"/>
+        <circle cx="112" cy="120" r="1.5" fill="rgba(201,169,110,0.5)" stroke="#c9a96e" stroke-width="0.4"/>
+        <circle cx="113" cy="124" r="1.5" fill="rgba(201,169,110,0.5)" stroke="#c9a96e" stroke-width="0.4"/>
+        <!-- Left hand holding bouquet -->
+        <path d="M14 118 Q10 126 12 136 Q14 140 18 138 Q18 128 22 118" stroke="#d4849a" stroke-width="1" fill="rgba(253,246,240,0.55)" stroke-linecap="round"/>
+        <!-- Bouquet stems -->
+        <line x1="10" y1="130" x2="6" y2="108" stroke="#8ab89a" stroke-width="1" stroke-linecap="round"/>
+        <line x1="12" y1="128" x2="10" y2="104" stroke="#8ab89a" stroke-width="1" stroke-linecap="round"/>
+        <line x1="14" y1="126" x2="16" y2="100" stroke="#8ab89a" stroke-width="1" stroke-linecap="round"/>
+        <!-- Bouquet ribbon -->
+        <path d="M8 122 Q12 118 16 122 Q12 126 8 122Z M16 122 Q20 118 24 122 Q20 126 16 122Z" stroke="#d4849a" stroke-width="0.7" fill="rgba(242,196,206,0.4)"/>
+        <!-- Flowers in bouquet -->
+        <circle cx="6" cy="104" r="5" stroke="#d4849a" stroke-width="0.9" fill="rgba(242,196,206,0.35)"/>
+        <circle cx="6" cy="104" r="2" stroke="#c9a96e" stroke-width="0.5" fill="rgba(201,169,110,0.3)"/>
+        <circle cx="12" cy="98" r="4" stroke="#c9a96e" stroke-width="0.9" fill="rgba(201,169,110,0.2)"/>
+        <circle cx="12" cy="98" r="1.5" stroke="#d4849a" stroke-width="0.5" fill="rgba(242,196,206,0.3)"/>
+        <circle cx="18" cy="95" r="5" stroke="#d4849a" stroke-width="0.9" fill="rgba(242,196,206,0.35)"/>
+        <circle cx="18" cy="95" r="2" stroke="#c9a96e" stroke-width="0.5" fill="rgba(201,169,110,0.3)"/>
+        <!-- Leaves in bouquet -->
+        <path d="M4 110 Q-2 106 0 100" stroke="#8ab89a" stroke-width="0.7" fill="rgba(138,184,154,0.25)"/>
+        <path d="M18 104 Q24 100 22 94" stroke="#8ab89a" stroke-width="0.7" fill="rgba(138,184,154,0.25)"/>
+        <!-- Heels under long skirt -->
+        <path d="M42 210 Q38 218 36 226 Q40 228 44 226 Q46 218 50 210" stroke="#d4849a" stroke-width="0.9" fill="rgba(242,196,206,0.3)" stroke-linecap="round"/>
+        <line x1="37" y1="224" x2="37" y2="232" stroke="#d4849a" stroke-width="0.9"/>
+        <!-- Floating hearts -->
+        <path d="M126 60 Q124 57 121 60 Q124 64 126 60Z" stroke="#d4849a" stroke-width="0.7" fill="rgba(242,196,206,0.4)"/>
+        <path d="M130 90 Q128 87 125 90 Q128 94 130 90Z" stroke="#c9a96e" stroke-width="0.7" fill="rgba(201,169,110,0.3)"/>
+        <!-- Small stars -->
+        <path d="M14 60 L15 56 L16 60 L20 61 L16 62 L15 66 L14 62 L10 61Z" stroke="#c9a96e" stroke-width="0.5" fill="rgba(201,169,110,0.2)"/>
+      </svg>
+    </div>
+
+  </div>
+
+  <p class="girls-caption reveal">Твои феи-крёстные уже заряжены шампанским 🥂</p>
+</section>
+<section class="surprise">
+  <div class="letter-card reveal">
+    <!-- Bow on top -->
+    <svg class="letter-bow" viewBox="0 0 80 50" fill="none">
+      <path d="M40 25 Q25 10 8 15 Q5 25 8 35 Q25 40 40 25Z" stroke="#d4849a" stroke-width="1.5" fill="rgba(242,196,206,0.4)" stroke-linejoin="round"/>
+      <path d="M40 25 Q55 10 72 15 Q75 25 72 35 Q55 40 40 25Z" stroke="#d4849a" stroke-width="1.5" fill="rgba(242,196,206,0.4)" stroke-linejoin="round"/>
+      <ellipse cx="40" cy="25" rx="5" ry="4" stroke="#d4849a" stroke-width="1" fill="rgba(242,196,206,0.6)"/>
+      <path d="M38 27 Q40 35 36 45" stroke="#d4849a" stroke-width="1" stroke-linecap="round" fill="none"/>
+      <path d="M42 27 Q40 35 44 45" stroke="#d4849a" stroke-width="1" stroke-linecap="round" fill="none"/>
+    </svg>
+
+    <div class="letter-opening">Наша любимая невеста,</div>
+
+    <p class="letter-body">
+      Мы не просто подружки — мы твои <strong>личные феи-крёстные</strong>, 
+      которые уже несколько месяцев плетут для тебя самый красивый сюрприз.<br><br>
+      
+      <strong>16 и 17 мая</strong> — эти два дня принадлежат только тебе. 
+      Нарядись в самое розовое, самое нежное, самое <em>«это же я»</em> — 
+      и жди нас у своей двери.<br><br>
+      
+      Мы сами приедем, возьмём тебя за руку и увезём туда, 
+      где тебя ждёт <strong>шампанское, смех и немного магии</strong>. 
+      Место — пока тайна, но обещаем: ты будешь в восторге 🥂<br><br>
+      
+      Всё продумано. О тебе позаботятся. 
+      Тебе нужно только одно — <em>быть счастливой</em>.
+    </p>
+
+    <div class="hearts-row">
+      <span class="heart-pulse">🌸</span>
+      <span class="heart-pulse">💕</span>
+      <span class="heart-pulse">✨</span>
+      <span class="heart-pulse">🎀</span>
+      <span class="heart-pulse">💕</span>
+    </div>
+
+    <div class="letter-signature">С любовью, твои девочки 💌</div>
+  </div>
+
+  <!-- Small illustrations around -->
+  <svg style="position:absolute;top:10%;left:2%;width:70px;opacity:0.25;pointer-events:none;" viewBox="0 0 60 60" fill="none">
+    <path d="M30 10 Q35 5 40 10 Q35 18 30 22 Q25 18 20 10 Q25 5 30 10Z" stroke="#d4849a" stroke-width="1.2"/>
+    <path d="M30 10 Q35 5 40 10 Q35 18 30 22 Q25 18 20 10 Q25 5 30 10Z" stroke="#d4849a" stroke-width="1.2" transform="rotate(72 30 30)"/>
+    <path d="M30 10 Q35 5 40 10 Q35 18 30 22 Q25 18 20 10 Q25 5 30 10Z" stroke="#d4849a" stroke-width="1.2" transform="rotate(144 30 30)"/>
+    <path d="M30 10 Q35 5 40 10 Q35 18 30 22 Q25 18 20 10 Q25 5 30 10Z" stroke="#d4849a" stroke-width="1.2" transform="rotate(216 30 30)"/>
+    <path d="M30 10 Q35 5 40 10 Q35 18 30 22 Q25 18 20 10 Q25 5 30 10Z" stroke="#d4849a" stroke-width="1.2" transform="rotate(288 30 30)"/>
+    <circle cx="30" cy="30" r="5" stroke="#c9a96e" stroke-width="0.8"/>
+  </svg>
+
+  <svg style="position:absolute;bottom:10%;right:3%;width:80px;opacity:0.22;pointer-events:none;" viewBox="0 0 80 80" fill="none">
+    <path d="M40 20 Q44 15 48 20 Q40 30 40 35 Q40 30 32 20 Q36 15 40 20Z" stroke="#c9a96e" stroke-width="1"/>
+    <path d="M40 35 L40 55" stroke="#8ab89a" stroke-width="1"/>
+    <path d="M40 45 Q32 40 28 42" stroke="#8ab89a" stroke-width="1"/>
+    <path d="M40 48 Q48 44 52 46" stroke="#8ab89a" stroke-width="1"/>
+  </svg>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="cta-section">
+
+  <!-- Top ornament -->
+  <div style="text-align:center;margin-bottom:40px;opacity:0.5;">
+    <svg width="180" height="30" viewBox="0 0 180 30" fill="none" style="display:inline-block;">
+      <line x1="0" y1="15" x2="70" y2="15" stroke="#c9a96e" stroke-width="0.8"/>
+      <path d="M75 15 Q90 5 105 15 Q90 25 75 15Z" stroke="#d4849a" stroke-width="1" fill="rgba(242,196,206,0.3)"/>
+      <line x1="110" y1="15" x2="180" y2="15" stroke="#c9a96e" stroke-width="0.8"/>
+      <circle cx="90" cy="15" r="2" fill="#d4849a" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <div class="cta-inner reveal">
+    <h2 class="cta-title">Не можешь дождаться?</h2>
+    <p class="cta-subtitle">
+      Мы понимаем — интрига невыносима 🌸<br>
+      Если совсем не терпится — напиши нам,<br>
+      и мы... скорее всего ничего не скажем, но обнимем тебя словами 💌
+    </p>
+
+    <a href="https://t.me" class="btn-telegram" target="_blank">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M21 3L3 10.5L10 13.5M21 3L13.5 21L10 13.5M21 3L10 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Написать нам
+    </a>
+  </div>
+
+  <!-- Decorative elements -->
+  <div style="display:flex;justify-content:center;gap:24px;margin-top:48px;opacity:0.4;pointer-events:none;">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M12 3 Q14 8 19 8 Q14 10 16 16 Q12 12 8 16 Q10 10 5 8 Q10 8 12 3Z" stroke="#d4849a" stroke-width="1" fill="rgba(242,196,206,0.3)"/>
+    </svg>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M12 3 Q14 8 19 8 Q14 10 16 16 Q12 12 8 16 Q10 10 5 8 Q10 8 12 3Z" stroke="#c9a96e" stroke-width="1" fill="rgba(201,169,110,0.2)"/>
+    </svg>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M12 3 Q14 8 19 8 Q14 10 16 16 Q12 12 8 16 Q10 10 5 8 Q10 8 12 3Z" stroke="#d4849a" stroke-width="1" fill="rgba(242,196,206,0.3)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div style="color:var(--rose);font-family:'Dancing Script',cursive;font-size:18px;margin-bottom:8px;">
+    С любовью и нетерпением ✨
+  </div>
+  <div>Сделано с розовым сердечком · 2025</div>
+</footer>
+
+<script>
+  // ===== Scroll Reveal =====
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ===== Floating Petals =====
+  const petalContainer = document.getElementById('petals');
+  const petalChars = ['🌸', '🌺', '✿', '❀', '🌷'];
+  
+  function createPetal() {
+    const petal = document.createElement('div');
+    petal.className = 'petal';
+    petal.textContent = petalChars[Math.floor(Math.random() * petalChars.length)];
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.fontSize = (10 + Math.random() * 10) + 'px';
+    petal.style.animationDuration = (8 + Math.random() * 12) + 's';
+    petal.style.animationDelay = (Math.random() * 5) + 's';
+    petalContainer.appendChild(petal);
+    setTimeout(() => petal.remove(), 20000);
+  }
+
+  setInterval(createPetal, 1200);
+  for (let i = 0; i < 6; i++) setTimeout(createPetal, i * 300);
+
+  // ===== Confetti on button click =====
+  function launchConfetti(btn) {
+    const colors = ['#f2c4ce', '#d4849a', '#c9a96e', '#e8d5a3', '#c8ddd4', '#fff'];
+    const rect = btn.getBoundingClientRect();
+    
+    for (let i = 0; i < 40; i++) {
+      setTimeout(() => {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = (rect.left + rect.width / 2 + (Math.random() - 0.5) * 100) + 'px';
+        piece.style.top = (rect.top + window.scrollY - 10) + 'px';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.width = (6 + Math.random() * 6) + 'px';
+        piece.style.height = (6 + Math.random() * 6) + 'px';
+        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        piece.style.animationDuration = (1.5 + Math.random()) + 's';
+        piece.style.animationDelay = (Math.random() * 0.3) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 2500);
+      }, i * 20);
+    }
+
+    // Smooth scroll to details
+    setTimeout(() => {
+      document.querySelector('.details').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 600);
+  }
+
+  // ===== Parallax subtle effect =====
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const hero = document.querySelector('.hero');
+    if (hero) {
+      const illos = hero.querySelectorAll('.float-illo');
+      illos.forEach((il, i) => {
+        const speed = 0.05 + i * 0.02;
+        il.style.transform = `translateY(${scrolled * speed}px) rotate(var(--rot, 0deg))`;
+      });
+    }
+  });
+</script>
+</body>
+</html>
